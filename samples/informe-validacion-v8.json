@@ -1,0 +1,1923 @@
+{
+  "scope": "Geometric; not independent educational certification",
+  "glyphs": 102,
+  "stagePending": [],
+  "report": [
+    {
+      "char": "0",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "1",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "2",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "3",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "4",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "5",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "6",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "7",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "8",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "9",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "A",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "B",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "C",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "D",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "E",
+      "strokes": 4,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 3,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "F",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "G",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "H",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "I",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "J",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "K",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "L",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "M",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "N",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "O",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "P",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Q",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "R",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "S",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "T",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "U",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "V",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "W",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "X",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Y",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Z",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "a",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "b",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "c",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "d",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "e",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "f",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "g",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "h",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "i",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "j",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "k",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "l",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "m",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 7,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "n",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "o",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "p",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "q",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "r",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "s",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "t",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "u",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "v",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "w",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "x",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "y",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "z",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": ".",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": ",",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": ":",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": ";",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "!",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "¡",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "?",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "¿",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "-",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "'",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "\"",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "(",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": ")",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "/",
+      "strokes": 1,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": null,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "+",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "=",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ñ",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ñ",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Á",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "á",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "É",
+      "strokes": 5,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 3,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 4,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "é",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Í",
+      "strokes": 4,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 3,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "í",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ó",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [
+        {
+          "type": "circle_overlap",
+          "a": "Ó:closed",
+          "b": "Ó:start",
+          "dist": 1.9489466353859402
+        }
+      ],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ó",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ú",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ú",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ü",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ü",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 0,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "À",
+      "strokes": 3,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "à",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "È",
+      "strokes": 5,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 3,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 4,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "è",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ì",
+      "strokes": 4,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 2,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 3,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ì",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ò",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [
+        {
+          "type": "circle_overlap",
+          "a": "Ò:closed",
+          "b": "Ò:end",
+          "dist": 1.9489466353859402
+        }
+      ],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ò",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 2,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "Ù",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 3,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    },
+    {
+      "char": "ù",
+      "strokes": 2,
+      "standaloneUnresolved": [],
+      "standaloneViolations": [],
+      "stages": [
+        {
+          "stage": 0,
+          "arrows": 4,
+          "unresolved": [],
+          "violations": []
+        },
+        {
+          "stage": 1,
+          "arrows": 1,
+          "unresolved": [],
+          "violations": []
+        }
+      ]
+    }
+  ]
+}

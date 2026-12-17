@@ -1,0 +1,15 @@
+(function(){
+ const $=id=>document.getElementById(id), G=Trazo.Glyphs, ns='http://www.w3.org/2000/svg';
+ const dialog=$('letter-demo'), svg=$('demo-svg'), select=$('demo-letter'); let glyph, step=0, frame=0, playing=false;
+ const families={'Circulares':'c o a d g q','Astas':'i l t k j','Arcos':'r n ñ m h p b','Descensos':'v w u y f','Especiales':'e s x z'};
+ for(const [name,letters] of Object.entries(families)){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;b.onclick=()=>{const t=$('inp-text');t.value=letters;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));};$('letter-families').append(b);}
+ function node(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e;}
+ function stop(){cancelAnimationFrame(frame);playing=false;$('demo-play').textContent='Reproducir';}
+ function draw(progress=0){svg.replaceChildren();if(!glyph)return;for(const y of [6,40,80,108])node('line',{x1:8,x2:132,y1:y+14,y2:y+14,stroke:'#a7b9b5','stroke-dasharray':y===40?'3 3':'none','stroke-width':.6});
+ const x=70-glyph.width/2;const transform=`translate(${x} 14)`;glyph.strokes.forEach((s,i)=>node('path',{d:s.d,transform,fill:'none',stroke:i<step?'#397867':'#b9c7c3','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+ const s=glyph.strokes[step];if(!s)return;const p=node('path',{d:s.d,transform,fill:'none',stroke:'#397867','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});const len=p.getTotalLength();p.setAttribute('stroke-dasharray',`${Math.max(.001,len*progress)} ${len+1}`);const pt=p.getPointAtLength(len*progress);node('circle',{cx:pt.x+x,cy:pt.y+14,r:3.5,fill:'#c45135'});$('demo-status').textContent=`Trazo ${step+1} de ${glyph.strokes.length}${progress===1&&step<glyph.strokes.length-1?' · Levanta el lápiz':''}`;}
+ function load(){stop();step=0;glyph=G.layoutWord(select.value,0,0,$('sel-style-simple').value,74,1,1).glyphs[0];draw();}
+ $('btn-demonstrate').onclick=()=>{select.replaceChildren();const chars=[...new Set(Array.from($('inp-text').value.normalize('NFC')).filter(c=>G.supportedChars().includes(c)&&c!==' '))];for(const c of chars.length?chars:['a']){const o=document.createElement('option');o.value=c;o.textContent=c;select.append(o);}load();dialog.showModal();};select.onchange=load;
+ $('demo-next').onclick=()=>{stop();step=(step+1)%glyph.strokes.length;draw();};$('demo-close').onclick=()=>dialog.close();dialog.addEventListener('close',stop);
+ $('demo-play').onclick=()=>{if(playing){stop();return;}step=0;playing=true;$('demo-play').textContent='Detener';let start=null;function tick(t){if(!playing)return;if(start===null)start=t;const duration=Math.max(500,glyph.strokes[step].length*24),elapsed=t-start;draw(Math.min(1,elapsed/duration));if(elapsed>=duration+650){if(step===glyph.strokes.length-1){stop();return;}step++;start=t;}frame=requestAnimationFrame(tick);}frame=requestAnimationFrame(tick);};
+})();

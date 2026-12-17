@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Trazo — Generador de hojas de caligrafía infantil</title>
+  <meta name="description" content="Crea hojas de caligrafía infantil personalizadas, con letras punteadas, flechas de trazo y ejercicios de escritura. Descarga e imprime en PDF, PNG o Word.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trazo">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Trazo — Aprende a escribir">
+  <meta property="og:description" content="Crea hojas de caligrafía infantil personalizadas, con letras punteadas, flechas de trazo y ejercicios de escritura. Descarga e imprime en PDF, PNG o Word.">
+  <meta property="og:image" content="./icons/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Trazo: ejemplo de una hoja de escritura con letras punteadas y pautas escolares">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trazo — Aprende a escribir">
+  <meta name="twitter:description" content="Crea hojas de caligrafía infantil personalizadas, con letras punteadas, flechas de trazo y ejercicios de escritura. Descarga e imprime en PDF, PNG o Word.">
+  <meta name="twitter:image" content="./icons/social-preview.png">
+  <meta name="twitter:image:alt" content="Ejemplo de hoja de caligrafía de Trazo">
+  <meta name="theme-color" content="#3D7A68">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Trazo">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell" data-mobile-tab="editor">
+    <!-- Barra superior limpia -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17 Q 12 4 20 17" stroke="#FBF8F3" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+            <circle cx="4" cy="17" r="2.2" fill="#F2C14E"/>
+            <circle cx="8" cy="12" r="1.4" fill="#FBF8F3"/>
+            <circle cx="12" cy="10" r="1.4" fill="#FBF8F3"/>
+            <circle cx="16" cy="12" r="1.4" fill="#FBF8F3"/>
+            <circle cx="20" cy="17" r="1.4" fill="#FBF8F3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Trazo</div>
+          <div class="brand-sub" data-i18n="appTagline">Caligrafía infantil imprimible</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-sw-update" type="button" class="btn btn-coral btn-sm" style="display:none;" data-i18n="updateNow">Actualizar</button>
+        <button id="btn-install" type="button" class="btn btn-sm" style="display:none;" data-i18n="installApp">Instalar</button>
+        <button id="btn-projects" type="button" class="btn btn-sm btn-ghost" title="Proyectos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span class="label-desktop" data-i18n="projects">Proyectos</span>
+        </button>
+        <button id="btn-save" type="button" class="btn btn-sm btn-ghost" title="Guardar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+          <span class="label-desktop" data-i18n="saveProject">Guardar</span>
+        </button>
+        <button id="btn-practice" type="button" class="btn btn-sm" title="Practicar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="label-desktop" data-i18n="practice">Practicar</span>
+        </button>
+        <button id="btn-print" type="button" class="btn btn-sm" title="Imprimir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="label-desktop" data-i18n="print">Imprimir</span>
+        </button>
+        <div class="download-menu-wrap" id="download-menu-wrap">
+          <button id="btn-top-download" type="button" class="btn btn-primary btn-sm" aria-haspopup="menu" aria-expanded="false" title="Descargar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="label-desktop">Descargar</span>
+            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="download-dropdown" id="download-dropdown" role="menu" aria-label="Formatos de descarga">
+            <button type="button" class="dl-item dl-primary" data-dl="pdf" role="menuitem">
+              <strong>PDF</strong>
+              <span>Vectorial · Recomendado</span>
+            </button>
+            <div class="dl-sep"></div>
+            <div class="dl-subrow">
+              <span class="dl-sublabel">PNG</span>
+              <select id="sel-top-dpi" aria-label="Resolución PNG">
+                <option value="150">150 DPI</option>
+                <option value="300" selected>300 DPI</option>
+                <option value="600">600 DPI</option>
+              </select>
+              <label class="dl-all"><input type="checkbox" id="chk-top-all"> Todas</label>
+              <button type="button" class="dl-go" data-dl="png" role="menuitem">Bajar</button>
+            </div>
+            <button type="button" class="dl-item" data-dl="docx" role="menuitem">
+              <strong>DOCX (Word)</strong>
+              <span>Editable en Word / LibreOffice</span>
+            </button>
+            <button type="button" class="dl-item" data-dl="svg" role="menuitem">
+              <strong>SVG</strong>
+              <span>Vectorial (página actual)</span>
+            </button>
+            <div class="dl-sep"></div>
+            <div class="dl-others">
+              <span>Otros:</span>
+              <button type="button" class="dl-mini" data-dl="jpeg" role="menuitem">JPEG</button>
+              <button type="button" class="dl-mini" data-dl="webp" role="menuitem">WebP</button>
+              <button type="button" class="dl-mini" data-dl="json" role="menuitem">.json</button>
+            </div>
+          </div>
+        </div>
+        <button id="btn-lang" type="button" class="btn btn-sm btn-ghost" title="ES / EN" aria-label="Cambiar idioma">ES</button>
+        <button id="btn-theme" type="button" class="btn btn-sm btn-icon btn-ghost" title="Tema claro / oscuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pestañas móviles -->
+    <nav class="mobile-tabs" aria-label="Vistas">
+      <button type="button" class="mobile-tab active" data-tab="editor">Crear</button>
+      <button type="button" class="mobile-tab" data-tab="settings">Personalizar</button>
+      <button type="button" class="mobile-tab" data-tab="preview">Ver hoja</button>
+    </nav>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Configuración de la hoja">
+        <!-- Divulgación progresiva de 3 niveles sin bloqueos globales -->
+        <div class="sidebar-top">
+          <div class="tier-tabs" role="tablist" aria-label="Nivel de detalle">
+            <button type="button" class="tier-tab active" data-tier="main" role="tab" aria-selected="true">Principal</button>
+            <button type="button" class="tier-tab" data-tier="customize" role="tab" aria-selected="false">Personalizar</button>
+            <button type="button" class="tier-tab" data-tier="advanced" role="tab" aria-selected="false">Avanzado</button>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+          <!-- ═══════════════════════════════════════════════
+               NIVEL 1: PRINCIPAL (5 pasos naturales guiados)
+               ═══════════════════════════════════════════════ -->
+          <div class="tier-panel active" data-tier="main">
+            <!-- Paso 1 -->
+            <section class="step-card">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-title">¿Qué quieres que aprenda a escribir?</span>
+              </div>
+              <div class="field">
+                <textarea id="inp-text" rows="2" placeholder="Escribe un nombre, palabra, oración... Ej: María"></textarea>
+              </div>
+              <div class="field"><button type="button" class="btn btn-sm" id="btn-demonstrate">Ver cómo se escribe</button></div>
+              <details><summary>Practicar familias de letras</summary><div class="chip-list" id="letter-families"></div></details>
+              <div class="chip-list" id="quick-access-chips">
+                <button type="button" class="chip" data-quick="name">Nombre</button>
+                <button type="button" class="chip" data-quick="word">Palabra</button>
+                <button type="button" class="chip" data-quick="sentence">Oración</button>
+                <button type="button" class="chip" data-quick="abc">Abecedario</button>
+                <button type="button" class="chip" data-quick="numbers">Números</button>
+              </div>
+            </section>
+
+            <!-- Paso 2 -->
+            <section class="step-card">
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <span class="step-title">¿Cómo quieres que practique?</span>
+              </div>
+              <div class="goal-grid" id="goal-grid" role="radiogroup" aria-label="Método de práctica de escritura">
+                <button type="button" class="goal-card" data-goal="trace" role="radio" aria-checked="false" tabindex="-1">
+                  <div class="goal-mini" style="color:#6D837B;letter-spacing:0.14em;">·a· ·a· ·a·</div>
+                  <span class="goal-label">Repasar letras punteadas</span>
+                </button>
+                <button type="button" class="goal-card active" data-goal="trace-and-write" role="radio" aria-checked="true" tabindex="0">
+                  <div class="goal-mini"><span>Aa</span><span style="color:#6D837B;">·a·</span><span style="border-bottom:1.5px solid #9CB9C9;width:18px;"></span></div>
+                  <span class="goal-label">Repasar y escribir solo</span>
+                </button>
+                <button type="button" class="goal-card" data-goal="copy" role="radio" aria-checked="false" tabindex="-1">
+                  <div class="goal-mini"><span>Aa</span><span style="border-bottom:1.5px solid #9CB9C9;width:34px;"></span></div>
+                  <span class="goal-label">Copiar un ejemplo</span>
+                </button>
+                <button type="button" class="goal-card" data-goal="direction" role="radio" aria-checked="false" tabindex="-1">
+                  <div class="goal-mini"><span>① A →</span><span style="color:#C95439;">●</span></div>
+                  <span class="goal-label">Aprender dirección de trazos</span>
+                </button>
+              </div>
+              <div class="field" style="margin-top:12px">
+                <label for="sel-help-quick">¿Dónde mostrar las flechas?</label>
+                <select id="sel-help-quick">
+                  <option value="progressive">Solo en el ejemplo (recomendado)</option>
+                  <option value="minimal">En la primera palabra</option>
+                  <option value="full">En todas las filas</option>
+                  <option value="none">Sin flechas ni puntos de inicio</option>
+                  <option value="custom">Configuración personalizada</option>
+                </select>
+              </div>
+            </section>
+
+            <!-- Preescritura: configuración independiente del método de escritura -->
+            <section class="step-card" aria-labelledby="prewriting-title">
+              <div class="step-head">
+                <span class="step-title" id="prewriting-title" data-i18n="prewritingSection">Movimientos de preescritura (opcional)</span>
+              </div>
+              <label class="check-row prewriting-toggle">
+                <span data-i18n="prewritingEnable">Añadir ejercicios de motricidad</span>
+                <input type="checkbox" id="chk-prewriting" aria-controls="prewriting-options">
+              </label>
+              <div id="prewriting-options" class="prewriting-options" hidden>
+                <div class="prewriting-heading">
+                  <strong data-i18n="prewritingChoose">Elige los movimientos y las filas</strong>
+                  <output id="prewriting-total" aria-live="polite"></output>
+                </div>
+                <div id="prewriting-counts" class="prewriting-counts"></div>
+                <div class="prewriting-actions">
+                  <button type="button" class="btn btn-sm" id="btn-prewriting-mixed" data-i18n="prewritingMixed">Surtido</button>
+                  <button type="button" class="btn btn-sm" id="btn-prewriting-clear" data-i18n="prewritingClear">Quitar todos</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Paso 3 -->
+            <section class="step-card">
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-title">¿Cómo quieres que se vea la hoja?</span>
+              </div>
+              <div class="print-mode-grid" id="print-mode-grid">
+                <button type="button" class="pm-card active" data-pm="color">
+                  <div class="pm-swatch">
+                    <span class="pm-dot" style="background:#3D7A68;"></span>
+                    <span class="pm-dot" style="background:#D96B4F;"></span>
+                    <span class="pm-dot" style="background:#F2C14E;"></span>
+                  </div>
+                  <span class="pm-name">A color</span>
+                </button>
+                <button type="button" class="pm-card" data-pm="bw">
+                  <div class="pm-swatch">
+                    <span class="pm-dot" style="background:#1A1A1A;"></span>
+                    <span class="pm-dot" style="background:#666666;"></span>
+                    <span class="pm-dot" style="background:#FFFFFF;border:1.5px solid #222;"></span>
+                  </div>
+                  <span class="pm-name">Blanco y negro</span>
+                </button>
+                <button type="button" class="pm-card" data-pm="coloring">
+                  <div class="pm-swatch">
+                    <span style="font-size:0.78rem;color:#222;">☆ ◯ △</span>
+                  </div>
+                  <span class="pm-name">Para colorear</span>
+                </button>
+                <button type="button" class="pm-card" data-pm="inkSaver">
+                  <div class="pm-swatch">
+                    <span style="font-size:0.72rem;color:#888;letter-spacing:0.1em;">· · · ─ ─</span>
+                  </div>
+                  <span class="pm-name">Ahorro de tinta</span>
+                </button>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="sel-style-simple">Tipo de letra</label>
+                  <select id="sel-style-simple"></select>
+                </div>
+                <div class="field">
+                  <label for="sel-decor-simple">Decoración</label>
+                  <select id="sel-decor-simple"></select>
+                </div>
+              </div>
+              <div id="decor-quick-options">
+                <div class="decor-sample" id="decor-sample" aria-label="Muestra de ilustraciones"></div>
+                <div class="field">
+                  <label for="sel-decor-layout">Distribución de la decoración</label>
+                  <select id="sel-decor-layout">
+                    <option value="corners">Esquinas y marco</option>
+                    <option value="border">Bordes ilustrados</option>
+                    <option value="wide">Bordes amplios (más grandes)</option>
+                    <option value="custom">Personalizada</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sel-decor-density">Cantidad de adornos</label>
+                  <select id="sel-decor-density">
+                    <option value="0">Sin adornos</option>
+                    <option value="1">Pocos</option>
+                    <option value="2">Equilibrada</option>
+                    <option value="3">Abundante</option>
+                  </select>
+                </div>
+                <small id="decor-wide-note" class="quantity-hint" hidden>Reserva un poco más de margen para ilustraciones grandes.</small>
+              </div>
+              <div class="field">
+                <label for="rng-font-size"><span>Tamaño de las letras</span><span id="out-font-size"></span></label>
+                <input id="rng-font-size" type="range" min="6" max="28" step="0.5">
+              </div>
+            </section>
+
+            <!-- Paso 4 -->
+            <section class="step-card">
+              <div class="step-head">
+                <span class="step-num">4</span>
+                <span class="step-title">¿Cuánto quieres que practique?</span>
+              </div>
+              <div class="field">
+                <label for="sel-writing-quantity">Cantidad de ejercicios de escritura</label>
+                <select id="sel-writing-quantity">
+                  <option value="auto">Llenar las hojas automáticamente</option>
+                  <option value="exact">Elegir número de filas con texto</option>
+                </select>
+              </div>
+              <div id="writing-rows-field" class="field" hidden>
+                <label for="inp-writing-rows">Filas con texto</label>
+                <input id="inp-writing-rows" type="number" min="1" max="200" step="1" inputmode="numeric" value="3">
+                <small class="quantity-hint">No incluye la preescritura ni el ejemplo grande. Las páginas se añaden automáticamente.</small>
+              </div>
+              <div id="auto-pages-options">
+              <div class="field"><label>Hojas mínimas</label></div>
+              <div class="chip-list" id="pages-chips">
+                <button type="button" class="chip active" data-pages="1">1 hoja</button>
+                <button type="button" class="chip" data-pages="2">2 hojas</button>
+                <button type="button" class="chip" data-pages="3">Cuadernillo (3)</button>
+                <button type="button" class="chip" data-pages="custom">Otra cantidad</button>
+              </div>
+              <div id="custom-pages-row" class="field" style="display:none;">
+                <label for="inp-target-pages">Número de hojas</label>
+                <input id="inp-target-pages" type="number" min="1" max="12" value="1">
+              </div>
+              </div>
+              <div class="field">
+                <label for="rng-indep-ratio"><span>Espacio para escribir sin ayuda</span><span id="out-indep-ratio">0%</span></label>
+                <input id="rng-indep-ratio" type="range" min="0" max="80" step="10" value="0">
+              </div>
+            </section>
+
+            <!-- Paso 5 -->
+            <section class="step-card">
+              <div class="step-head">
+                <span class="step-num">5</span>
+                <span class="step-title">Tu hoja está lista</span>
+              </div>
+              <div class="step-cta-group">
+                <button id="btn-step-pdf" type="button" class="btn btn-primary">Descargar</button>
+                <div class="step-cta-row">
+                  <button id="btn-step-print" type="button" class="btn">Imprimir</button>
+
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ═══════════════════════════════════════════════
+               NIVEL 2: PERSONALIZAR (controles claros e independientes)
+               ═══════════════════════════════════════════════ -->
+          <div class="tier-panel" data-tier="customize">
+            <!-- Estilos visuales -->
+            <section class="accordion open">
+              <button type="button" class="accordion-head">
+                <span>Estilos de escritura y plantillas</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div id="style-grid" class="style-grid"></div>
+                <div class="field">
+                  <label>Más plantillas listas</label>
+                  <div id="template-chips" class="chip-list"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="sel-level">Nivel sugerido</label>
+                    <select id="sel-level"></select>
+                  </div>
+                  <div class="field">
+                    <label for="sel-pattern">Distribución</label>
+                    <select id="sel-pattern"></select>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Guías pedagógicas independientes -->
+            <section class="accordion open">
+              <button type="button" class="accordion-head">
+                <span>Mostrar cómo escribir las letras</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div id="custom-font-warning" class="notice-box" style="display:none;" data-i18n="customFontWarning"></div>
+                <div class="field">
+                  <label for="sel-help-preset">Nivel de ayuda</label>
+                  <select id="sel-help-preset">
+                    <option value="none">Sin ayuda</option>
+                    <option value="minimal">En la primera palabra</option>
+                    <option value="progressive" selected>Solo en el ejemplo (recomendado)</option>
+                    <option value="full">En todas las filas</option>
+                    <option value="custom">Personalizada</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sel-arrow-placement">Ubicación de las flechas</label>
+                  <select id="sel-arrow-placement">
+                    <option value="exterior" selected>Exteriores (recomendado)</option>
+                    <option value="parallel">Paralelas al trazo</option>
+                    <option value="strategic">Puntos estratégicos</option>
+                    <option value="interior">Sobre el trazo</option>
+                    <option value="auto">Automática</option>
+                  </select>
+                </div>
+                <div class="guide-matrix">
+                  <div class="guide-row">
+                    <label><input id="g-arrows-on" type="checkbox"> Flechas de dirección</label>
+                    <select id="g-arrows-sc"></select>
+                  </div>
+                  <div class="guide-row">
+                    <label><input id="g-numbers-on" type="checkbox"> Números de orden</label>
+                    <select id="g-numbers-sc"></select>
+                  </div>
+                  <div class="guide-row">
+                    <label><input id="g-start-on" type="checkbox"> Punto de inicio (●)</label>
+                    <select id="g-start-sc"></select>
+                  </div>
+                  <div class="guide-row">
+                    <label><input id="g-end-on" type="checkbox"> Punto final (○)</label>
+                    <select id="g-end-sc"></select>
+                  </div>
+                  <div class="guide-row">
+                    <label><input id="g-lift-on" type="checkbox"> Levantamiento</label>
+                    <select id="g-lift-sc"></select>
+                  </div>
+                </div>
+                <label class="check-row"><span>Ejemplo grande arriba</span><input id="chk-banner" type="checkbox"></label>
+                <label class="check-row"><span>Leyenda visual de símbolos</span><input id="chk-legend" type="checkbox"></label>
+              </div>
+            </section>
+
+            <!-- Encabezado y campos del alumno -->
+            <section class="accordion">
+              <button type="button" class="accordion-head">
+                <span>Información de la hoja</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <label class="check-row"><span>Mostrar encabezado</span><input id="chk-header" type="checkbox"></label>
+                <div class="field"><label for="inp-title">Título</label><input id="inp-title" type="text"></div>
+                <div class="field">
+                  <label for="sel-instr-mode">Instrucciones para el niño</label>
+                  <select id="sel-instr-mode">
+                    <option value="pictograms" selected>Pictogramas (sin leer)</option>
+                    <option value="both">Pictogramas y texto</option>
+                    <option value="text">Solo texto</option>
+                    <option value="none">Sin instrucciones</option>
+                  </select>
+                </div>
+                <div class="field"><label for="inp-instructions">Texto de instrucción</label><input id="inp-instructions" type="text"></div>
+                <div class="chip-list" id="header-field-toggles">
+                  <label class="chip"><input id="hf-title" type="checkbox" style="margin-right:4px;">Título</label>
+                  <label class="chip"><input id="hf-name" type="checkbox" style="margin-right:4px;">Nombre</label>
+                  <label class="chip"><input id="hf-date" type="checkbox" style="margin-right:4px;">Fecha</label>
+                  <label class="chip"><input id="hf-grade" type="checkbox" style="margin-right:4px;">Grado</label>
+                  <label class="chip"><input id="hf-group" type="checkbox" style="margin-right:4px;">Grupo</label>
+                  <label class="chip"><input id="hf-school" type="checkbox" style="margin-right:4px;">Escuela</label>
+                  <label class="chip"><input id="hf-teacher" type="checkbox" style="margin-right:4px;">Maestro</label>
+                  <label class="chip"><input id="hf-subject" type="checkbox" style="margin-right:4px;">Materia</label>
+                  <label class="chip"><input id="hf-roll" type="checkbox" style="margin-right:4px;">N.º lista</label>
+                  <label class="chip"><input id="hf-custom" type="checkbox" style="margin-right:4px;">Otro</label>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-student-name">Nombre</label><input id="inp-student-name" type="text"></div>
+                  <div class="field"><label for="inp-student-date">Fecha</label><input id="inp-student-date" type="text"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-student-grade">Grado</label><input id="inp-student-grade" type="text"></div>
+                  <div class="field"><label for="inp-student-group">Grupo</label><input id="inp-student-group" type="text"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-student-school">Escuela</label><input id="inp-student-school" type="text"></div>
+                  <div class="field"><label for="inp-student-teacher">Maestro</label><input id="inp-student-teacher" type="text"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-custom-label">Etiqueta extra</label><input id="inp-custom-label" type="text" placeholder="Ej: Turno:"></div>
+                  <div class="field"><label for="inp-custom-value">Valor extra</label><input id="inp-custom-value" type="text"></div>
+                </div>
+                <div class="row-2">
+                  <label class="check-row"><span>Pie de página</span><input id="chk-footer" type="checkbox"></label>
+                  <label class="check-row"><span>N.º de página</span><input id="chk-page-numbers" type="checkbox"></label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Decoraciones por zonas independientes -->
+            <section class="accordion" id="decor-advanced">
+              <button type="button" class="accordion-head">
+                <span>Decoraciones de la hoja</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="row-2">
+                  <div class="field"><label for="sel-decor-theme">Temática</label><select id="sel-decor-theme"></select></div>
+                  <div class="field">
+                    <label for="sel-corner-count">Esquinas</label>
+                    <select id="sel-corner-count">
+                      <option value="0">Ninguna</option>
+                      <option value="2">2 superiores</option>
+                      <option value="4" selected>4 esquinas</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="rng-decor-size"><span>Tamaño</span><span id="out-decor-size">8 mm</span></label>
+                    <input id="rng-decor-size" type="range" min="5" max="15" step="0.5" value="8">
+                  </div>
+                  <div class="field">
+                    <label for="rng-decor-int"><span>Cantidad</span><span id="out-decor-int">2/3</span></label>
+                    <input id="rng-decor-int" type="range" min="0" max="3" step="1">
+                  </div>
+                </div>
+                <div class="row-2">
+                  <label class="check-row"><span>Encabezado</span><input id="chk-decor-header" type="checkbox"></label>
+                  <label class="check-row"><span>Pie de página</span><input id="chk-decor-footer" type="checkbox"></label>
+                </div>
+                <div class="row-2">
+                  <label class="check-row"><span>Márgenes</span><input id="chk-decor-margins" type="checkbox"></label>
+                  <label class="check-row"><span>Premio por fila</span><input id="chk-decor-rowend" type="checkbox"></label>
+                </div>
+                <div class="row-2">
+                  <label class="check-row"><span>Marco suave</span><input id="chk-decor-frame" type="checkbox"></label>
+                  <label class="check-row"><span>Espacio para dibujar</span><input id="chk-draw-box" type="checkbox"></label>
+                </div>
+                <button id="btn-no-decor" type="button" class="btn btn-sm btn-ghost">Quitar todas las decoraciones</button>
+              </div>
+            </section>
+
+            <!-- Líneas y pautado -->
+            <section class="accordion">
+              <button type="button" class="accordion-head">
+                <span>Renglones y guías de escritura</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="field"><label for="sel-ruling">Tipo de renglón</label><select id="sel-ruling"></select></div>
+                <label class="check-row"><span>Guías de inclinación (cursiva)</span><input id="chk-slant" type="checkbox"></label>
+              </div>
+            </section>
+
+            <!-- Cuadernillo: qué se repite en cada página -->
+            <section class="accordion">
+              <button type="button" class="accordion-head">
+                <span>Repetición en varias páginas</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="row-2">
+                  <div class="field"><label for="rep-title">Título</label><select id="rep-title"></select></div>
+                  <div class="field"><label for="rep-fields">Datos del alumno</label><select id="rep-fields"></select></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="rep-instr">Instrucciones</label><select id="rep-instr"></select></div>
+                  <div class="field"><label for="rep-banner">Ejemplo grande</label><select id="rep-banner"></select></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="rep-decor">Decoraciones</label><select id="rep-decor"></select></div>
+                  <div class="field"><label for="rep-num">N.º de página</label><select id="rep-num"></select></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ═══════════════════════════════════════════════
+               NIVEL 3: AVANZADO (parámetros técnicos)
+               ═══════════════════════════════════════════════ -->
+          <div class="tier-panel" data-tier="advanced">
+            <section class="accordion open">
+              <button type="button" class="accordion-head">
+                <span>Trazos y puntos</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="field"><label for="sel-trace-mode">Modalidad de trazo</label><select id="sel-trace-mode"></select></div>
+                <div class="row-2">
+                  <div class="field"><label for="rng-dot-size"><span>Grosor</span><span id="out-dot-size"></span></label><input id="rng-dot-size" type="range" min="0.25" max="1.2" step="0.03"></div>
+                  <div class="field"><label for="rng-dot-gap"><span>Separación</span><span id="out-dot-gap"></span></label><input id="rng-dot-gap" type="range" min="1.0" max="4.0" step="0.05"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="rng-trace-op"><span>Opacidad</span><span id="out-trace-op"></span></label><input id="rng-trace-op" type="range" min="0.2" max="1" step="0.05"></div>
+                  <div class="field"><label for="inp-trace-color">Color</label><input id="inp-trace-color" type="color"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-line-color">Color líneas</label><input id="inp-line-color" type="color"></div>
+                  <div class="field"><label for="rng-line-width"><span>Grosor línea</span><span id="out-line-width"></span></label><input id="rng-line-width" type="range" min="0.15" max="0.8" step="0.03"></div>
+                </div>
+                <div class="field"><label for="rng-line-op"><span>Opacidad líneas</span><span id="out-line-op"></span></label><input id="rng-line-op" type="range" min="0.15" max="1" step="0.05"></div>
+              </div>
+            </section>
+
+            <section class="accordion open">
+              <button type="button" class="accordion-head">
+                <span>Papel, márgenes y espaciado</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <div class="row-2">
+                  <div class="field"><label for="sel-paper">Tamaño</label><select id="sel-paper"></select></div>
+                  <div class="field"><label for="sel-orient">Orientación</label>
+                    <select id="sel-orient"><option value="portrait">Vertical</option><option value="landscape">Horizontal</option></select>
+                  </div>
+                </div>
+                <div id="custom-size-row" class="row-2" style="display:none;">
+                  <div class="field"><label for="inp-cw">Ancho (mm)</label><input id="inp-cw" type="number" min="80" max="600"></div>
+                  <div class="field"><label for="inp-ch">Alto (mm)</label><input id="inp-ch" type="number" min="80" max="900"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-mt">Margen sup (mm)</label><input id="inp-mt" type="number" min="4" max="50"></div>
+                  <div class="field"><label for="inp-mb">Margen inf (mm)</label><input id="inp-mb" type="number" min="4" max="50"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-ml">Margen izq (mm)</label><input id="inp-ml" type="number" min="4" max="50"></div>
+                  <div class="field"><label for="inp-mr">Margen der (mm)</label><input id="inp-mr" type="number" min="4" max="50"></div>
+                </div>
+                <div class="field"><label for="rng-row-gap"><span>Separación entre ejercicios</span><span id="out-row-gap"></span></label><input id="rng-row-gap" type="range" min="2" max="18" step="0.5"></div>
+                <div class="row-2">
+                  <div class="field"><label for="rng-char-space"><span>Espacio letras</span><span id="out-char-space"></span></label><input id="rng-char-space" type="range" min="0.5" max="2.2" step="0.05"></div>
+                  <div class="field"><label for="rng-word-space"><span>Espacio palabras</span><span id="out-word-space"></span></label><input id="rng-word-space" type="range" min="0.5" max="2.2" step="0.05"></div>
+                </div>
+                <div class="row-2">
+                  <div class="field"><label for="inp-reps">Repeticiones por fila (0=auto)</label><input id="inp-reps" type="number" min="0" max="50"></div>
+                  <div class="field"><label for="inp-max-pages">Límite páginas (0=sin límite)</label><input id="inp-max-pages" type="number" min="0" max="40"></div>
+                </div>
+                <label class="check-row"><span>Guías de margen (solo vista previa)</span><input id="chk-margins" type="checkbox"></label>
+                <div class="row-2">
+                  <button id="btn-add-blank-row" type="button" class="btn btn-sm">Añadir renglón vacío</button>
+                  <button id="btn-reset-rows" type="button" class="btn btn-sm btn-ghost">Restablecer filas</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="accordion">
+              <button type="button" class="accordion-head">
+                <span>Fuente local externa</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body">
+                <p style="margin:0;font-size:0.74rem;color:var(--muted);line-height:1.4;" data-i18n="customFontWarning"></p>
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  <span>Cargar .ttf / .otf / .woff2</span>
+                  <input id="inp-custom-font" type="file" accept=".ttf,.otf,.woff2" style="display:none;">
+                </label>
+                <button id="btn-clear-font" type="button" class="btn btn-sm btn-coral" style="display:none;">Volver a trazos pedagógicos</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="privacy-badge">100% privado · Sin servidores · Funciona sin conexión</div>
+        </div>
+      </aside>
+
+      <!-- Vista previa + Editor visual compacto de páginas -->
+      <main class="preview-pane">
+        <div class="preview-toolbar">
+          <div class="toolbar-group">
+            <button id="btn-prev-page" type="button" class="btn btn-sm btn-icon" aria-label="Página anterior">‹</button>
+            <span id="page-info" style="font-size:0.78rem;font-weight:700;white-space:nowrap;">Página 1 de 1</span>
+            <button id="btn-next-page" type="button" class="btn btn-sm btn-icon" aria-label="Página siguiente">›</button>
+            <button id="btn-grid-view" type="button" class="btn btn-sm btn-ghost">Ver todas</button>
+            <button id="btn-quick-bw" type="button" class="btn btn-sm btn-ghost" title="Alternar color / blanco y negro">B/N</button>
+          </div>
+          <div class="toolbar-group">
+            <span id="dims-pill" class="dims-pill">216 × 279 mm</span>
+            <button id="btn-zoom-out" type="button" class="btn btn-sm btn-icon" aria-label="Alejar">−</button>
+            <span id="zoom-readout" class="zoom-readout">100%</span>
+            <button id="btn-zoom-in" type="button" class="btn btn-sm btn-icon" aria-label="Acercar">+</button>
+            <button id="btn-fit-page" type="button" class="btn btn-sm btn-ghost">Ajustar</button>
+            <button id="btn-fit-width" type="button" class="btn btn-sm btn-ghost">Ancho</button>
+          </div>
+        </div>
+
+        <!-- Barra compacta de páginas del cuadernillo -->
+        <div class="page-strip" id="page-strip" aria-label="Páginas del cuadernillo">
+          <div id="page-pills" style="display:flex;gap:5px;align-items:center;"></div>
+          <button id="btn-add-cont" type="button" class="btn btn-sm btn-ghost">+ Hoja de práctica</button>
+          <button id="btn-add-indep" type="button" class="btn btn-sm btn-ghost">+ Hoja libre</button>
+        </div>
+
+        <div id="guide-warning" class="overflow-banner" role="status" style="display:none;"></div>
+        <div id="overflow-banner" class="overflow-banner" style="display:none;" data-i18n="overflowWarning"></div>
+        <div id="preview-stage" class="preview-stage"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Otros formatos -->
+  <div id="modal-export" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="export-title" class="modal-title">Exportar hoja de caligrafía</span>
+        <button type="button" class="btn btn-sm btn-icon btn-ghost" data-close="modal-export" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-grid">
+          <div class="export-card">
+            <h4>PDF vectorial (Recomendado)</h4>
+            <p>Máxima nitidez en cualquier tamaño de impresión. Multipágina.</p>
+            <button id="btn-do-pdf" type="button" class="btn btn-primary btn-sm">Descargar PDF</button>
+          </div>
+          <div class="export-card">
+            <h4>SVG vectorial</h4>
+            <p>Editable en Inkscape, Illustrator o Figma.</p>
+            <button id="btn-do-svg" type="button" class="btn btn-sm">Descargar SVG</button>
+          </div>
+          <div class="export-card">
+            <h4>PNG alta resolución</h4>
+            <div class="field">
+              <label for="sel-dpi">Calidad (DPI)</label>
+              <select id="sel-dpi">
+                <option value="150">150 DPI</option>
+                <option value="300" selected>300 DPI</option>
+                <option value="600">600 DPI</option>
+                <option value="1200">1200 DPI</option>
+              </select>
+            </div>
+            <label class="check-row" style="font-size:0.75rem;"><span>Fondo transparente</span><input id="chk-png-trans" type="checkbox"></label>
+            <label class="check-row" style="font-size:0.75rem;"><span>Todas las páginas (.zip)</span><input id="chk-png-zip" type="checkbox"></label>
+            <button id="btn-do-png" type="button" class="btn btn-sm">Descargar PNG</button>
+          </div>
+          <div class="export-card">
+            <h4>Word (.docx)</h4>
+            <p>Hojas de alta nitidez dentro de un documento Word.</p>
+            <button id="btn-do-docx" type="button" class="btn btn-sm">Descargar DOCX</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+          <button id="btn-do-jpeg" type="button" class="btn btn-sm">JPEG</button>
+          <button id="btn-do-webp" type="button" class="btn btn-sm">WebP</button>
+          <button id="btn-do-json" type="button" class="btn btn-sm btn-ghost">Guardar proyecto (.json)</button>
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+            <span>Abrir proyecto (.json)</span>
+            <input id="inp-import-json" type="file" accept=".json" style="display:none;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Proyectos -->
+  <div id="modal-projects" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projects-title">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="projects-title" class="modal-title">Mis proyectos</span>
+        <button type="button" class="btn btn-sm btn-icon btn-ghost" data-close="modal-projects" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="projects-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div style="display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid var(--border);">
+          <button id="btn-clear-all" type="button" class="btn btn-sm btn-coral">Borrar datos locales</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Instalación PWA -->
+  <div id="modal-install" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="install-title" class="modal-title">Instalar Trazo</span>
+        <button type="button" class="btn btn-sm btn-icon btn-ghost" data-close="modal-install" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:0.88rem;line-height:1.5;" data-i18n="installDesc"></p>
+        <div class="notice-box" data-i18n="installSafariHint"></div>
+        <p id="install-status" role="status" aria-live="polite" data-i18n="installPreparing"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay de práctica digital -->
+  <div id="practice-overlay" class="practice-overlay" role="dialog" aria-modal="true" aria-label="Práctica digital">
+    <div class="practice-bar">
+      <div class="toolbar-group">
+        <button id="btn-practice-close" type="button" class="btn btn-sm">Volver</button>
+        <span style="font-size:0.84rem;font-weight:700;">Práctica digital</span>
+      </div>
+      <div class="toolbar-group">
+        <input id="inp-practice-color" type="color" value="#3D7A68" style="width:34px;height:32px;border:1px solid var(--border);border-radius:8px;cursor:pointer;" title="Color">
+        <input id="rng-practice-size" type="range" min="2" max="16" value="6" style="width:80px;accent-color:var(--accent);" title="Grosor">
+        <button id="btn-practice-pen" type="button" class="btn btn-sm">Lápiz</button>
+        <button id="btn-practice-eraser" type="button" class="btn btn-sm">Borrador</button>
+        <button id="btn-practice-undo" type="button" class="btn btn-sm">Deshacer</button>
+        <button id="btn-practice-clear" type="button" class="btn btn-sm btn-coral">Limpiar</button>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-practice-prev" type="button" class="btn btn-sm btn-icon">‹</button>
+        <span id="practice-page-info" style="font-size:0.78rem;font-weight:700;">1/1</span>
+        <button id="btn-practice-next" type="button" class="btn btn-sm btn-icon">›</button>
+      </div>
+    </div>
+    <div id="practice-stage" class="practice-stage">
+      <div id="practice-sheet" class="practice-sheet">
+        <div id="practice-svg-wrap" style="width:100%;height:100%;"></div>
+        <canvas id="practice-canvas" class="practice-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="letter-demo" style="max-width:min(94vw,440px);width:100%;border:1px solid #aaa;border-radius:14px;padding:20px;background:var(--surface,#fff);color:inherit">
+    <h2 id="demo-title">Cómo se escribe</h2><p id="demo-instruction">Observa el lápiz. Después intenta escribir sin ayuda.</p>
+    <select id="demo-letter" aria-label="Letra"></select><svg id="demo-svg" viewBox="0 0 140 140" style="display:block;width:100%;height:220px" aria-label="Demostración del recorrido"></svg>
+    <p id="demo-status" role="status"></p><div class="chip-list"><button type="button" class="btn" id="demo-play">Reproducir</button><button type="button" class="btn" id="demo-next">Siguiente trazo</button><button type="button" class="btn" id="demo-close">Cerrar</button></div>
+  </dialog>
+  <div id="print-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/i18n.js"></script>
+  <script src="./src/glyphs.js"></script>
+  <script src="./src/prewriting.js"></script>
+  <script src="./src/decorations.js"></script>
+  <script src="./src/templates.js"></script>
+  <script src="./src/annotations.js"></script>
+  <script src="./src/model.js"></script>
+  <script src="./src/layout.js"></script>
+  <script src="./src/renderer.js"></script>
+  <script src="./src/zip-writer.js"></script>
+  <script src="./src/pdf-writer.js"></script>
+  <script src="./src/docx-writer.js"></script>
+  <script src="./src/exporters.js"></script>
+  <script src="./src/storage.js"></script>
+  <script src="./src/practice.js"></script>
+  <script src="./src/render-client.js"></script>
+  <script src="./src/app.js"></script>
+  <script src="./src/learning.js"></script>
+</body>
+</html>

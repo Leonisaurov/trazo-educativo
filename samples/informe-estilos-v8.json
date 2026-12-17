@@ -1,0 +1,45 @@
+{
+  "scope": "Visual-model geometry; not pedagogical certification",
+  "results": [
+    {
+      "style": "molde-escolar",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "molde",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "molde-simple",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "redondeada",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "manuscrita",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "cursiva-ligada",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "cursiva-no-ligada",
+      "characters": 102,
+      "modelWarnings": []
+    },
+    {
+      "style": "imprenta-bloques",
+      "characters": 102,
+      "modelWarnings": []
+    }
+  ]
+}
