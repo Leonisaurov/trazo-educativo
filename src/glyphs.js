@@ -488,7 +488,7 @@
         : null;
 
       const adv = g.w * cfg.xScale * scale;
-      glyphs.push({ ch, x: cursorX, width: adv, topY, scale, closed: g.closed, method: g.method, anchors: g.anchors, styleName, strokes: placedStrokes });
+      glyphs.push({ ch, sourceIndex:i, x: cursorX, width: adv, topY, scale, closed: g.closed, method: g.method, anchors: g.anchors, styleName, strokes: placedStrokes });
       cursorX += adv + (i < src.length - 1 && src[i + 1] !== ' ' ? cs : 0);
       prevCh = ch;
     }

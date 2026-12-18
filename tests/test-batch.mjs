@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+globalThis.window=globalThis;globalThis.Trazo={};
+for(const f of ['i18n','glyphs','prewriting','decorations','annotations','model','layout','renderer','pdf-writer','zip-writer','exporters'])require('../src/'+f+'.js');
+const {Model,Exporters:E,ZipWriter}=Trazo;
+const state=Model.createDefaultState('es'),snapshot=JSON.stringify(state);
+const names=E.parseStudentNames(' María  López\r\n\nAna\nAna\n Jose\u0301 ');
+assert.deepEqual(names,['María López','Ana','Ana','José']);
+assert.throws(()=>E.parseStudentNames(''),/batchCountError/);
+assert.throws(()=>E.parseStudentNames(Array(51).fill('Ana').join('\n')),/batchCountError/);
+assert.throws(()=>E.parseStudentNames('a'.repeat(81)),/batchLengthError/);
+assert.equal(E.studentState(state,'Ana').studentName,'Ana');
+assert.equal(E.studentState(state,'Ana').text,'Ana');
+assert.equal(E.studentState(state,'Ana').pattern,'autonomy');
+assert.equal(E.studentState(state,'Ana').projectId,null);
+const progress=[];
+const result=await E.buildStudentZip(state,names,(n,t)=>progress.push([n,t]));
+assert.equal(result.count,4);assert.deepEqual(result.warnings,[]);assert.deepEqual(progress,[[0,4],[1,4],[2,4],[3,4],[4,4]]);
+assert.equal(JSON.stringify(state),snapshot);
+const data=Buffer.from(result.bytes),files=[];let offset=0;
+while(data.readUInt32LE(offset)===0x04034b50){
+  const size=data.readUInt32LE(offset+18),n=data.readUInt16LE(offset+26),extra=data.readUInt16LE(offset+28);
+  const name=data.subarray(offset+30,offset+30+n).toString('utf8');
+  const start=offset+30+n+extra,bytes=data.subarray(start,start+size);
+  assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.equal(ZipWriter.crc32(bytes),data.readUInt32LE(offset+14));
+  assert(bytes.toString('latin1').includes('/Type /Page'));
+  files.push(name);offset=start+size;
+}
+assert.deepEqual(files,['01-maria-lopez.pdf','02-ana.pdf','03-ana.pdf','04-jose.pdf']);
+assert.equal(data.readUInt32LE(offset),0x02014b50);
+await assert.rejects(E.buildStudentZip(state,['Ana 🙂']),/batchUnsupportedError/);
+await assert.rejects(E.buildStudentZip(state,['Ana','Luis'],()=>{},()=>true),/batchCancelled/);
+console.log('PASS batch normalisation, duplicate names, four vector PDFs, ZIP CRCs, progress, cancel, validation, unchanged editor state');

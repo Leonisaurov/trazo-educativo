@@ -52,9 +52,12 @@
         ()=>el(-3,-5,2.5,5,f('#F2E1D5'))+el(3,-5,2.5,5,f('#F2E1D5'))+el(-3,-5,1.15,3.3,f('#F2AFB7'))+el(3,-5,1.15,3.3,f('#F2AFB7'))+el(0,3,7,5.9,f('#F2E1D5'))+eye(-2.7,2)+eye(2.7,2)+cheeks(-4.3,4)+cheeks(4.3,4)+path('M -1,3.3 L 1,3.3 L 0,4.5 Z',f('#F2AFB7'))+path('M 0,4.5 Q -1,6 -2,5 M 0,4.5 Q 1,6 2,5')
       ],
       dino:[
-        ()=>path('M -8,6 Q -3,5 -2,1 L -2,-3 C -2,-8 3,-9 7,-7 Q 10,-6 9,-2 L 5,-1 L 3,-2 L 2,0 L 4,1 L 5,3 L 3,3 L 1,1 L 0,5 L 3,8 L 0,8 L -2,5 L -4,8 L -7,8 L -4,4 Q -6,6 -8,6 Z',f('#A5CE97'))+eye(5,-5)+path('M 5,-2 L 6,-3 L 7,-2 L 8,-3 M -1,-4 L 1,-3 M -2,0 L 0,1')+circle(-2,3,.85,f('#D8E6A3')),
-        ()=>path('M -8,1 L -10,-1 L -9,-4 L -6,-2 L -5,-7 L -2,-3 L 0,-9 L 3,-4 L 5,-7 L 7,-2 L 9,0 Z',f('#E9AB77'))+path('M -9,1 Q -5,-3 0,-2 Q 5,-2 6,0 Q 10,-1 9,3 L 6,4 L 5,8 L 2,8 L 2,5 L -2,5 L -3,8 L -6,8 L -5,4 Q -8,3 -10,4 Z',f('#A8CDE0'))+eye(7,1.2)+path('M 7,3 Q 8,3.5 9,2.8')+circle(-2,1,1.1,f('#DCEEF6'))+circle(1,2,.8,f('#DCEEF6')),
-        ()=>path('M -10,4 Q -6,2 -4,0 Q -1,-3 2,-1 Q 4,-2 4,-7 Q 5,-10 8,-8 Q 10,-7 8,-5 Q 6,-4 7,0 Q 8,4 5,5 L 5,8 L 2,8 L 2,5 L -1,5 L -2,8 L -5,8 L -4,4 Q -7,5 -10,4 Z',f('#B8BCEB'))+eye(7,-7)+circle(0,1,1.1,f('#DDD8F5'))+circle(-2,2,.75,f('#DDD8F5'))+path('M 6,-5 Q 7,-4.5 8,-5'),
+        // Rounded, original T. rex: silhouette, separate belly, tiny arms and face.
+        ()=>path('M -9,5 Q -5,4 -4,0 Q -4,-3 -2,-4 L -2,-6 Q -2,-9 3,-9 Q 8,-9 9,-5 Q 10,-2 7,-1 L 4,-1 Q 3,0 3,2 L 5,6 Q 7,6 7,8 L 2,8 L 0,5 L -2,8 L -6,8 L -4,4 Q -6,7 -9,5 Z',f('#A5CE97'))+path('M -3,0 Q 0,-1 2,1 Q 3,3 1,5 L -2,5 Q -4,4 -3,0 Z',f('#E5E9AD'))+eye(4,-6,1)+eye(7,-5,.35)+path('M 3,-3 Q 6,-1.7 8,-3 M 1,0 Q 3,1 4,0.7 M 1,1 Q 3,2 4,1.7 M -3,6 L -2,7 M 3,6 L 4,7')+circle(-5,2,.7,f('#D8E6A3')),
+        // Stegosaurus: recognizable broad back plates and a smiling, small head.
+        ()=>path('M -7,0 L -8,-3 L -5,-2 L -4,-7 L -1,-4 L 1,-9 L 4,-4 L 6,-6 L 7,-1 Z',f('#EDAB72'))+path('M -10,2 Q -7,2 -6,-1 Q -3,-4 1,-3 Q 5,-3 7,0 Q 10,0.3 9,3 Q 8,5 5,4 L 4,8 L 1,8 L 1,5 L -2,5 L -3,8 L -6,8 L -5,4 Q -8,4 -10,2 Z',f('#A8CDE0'))+eye(7.3,1.4,.85)+path('M 7,3 Q 8,3.6 9,2.8')+circle(-2,.6,1.25,f('#DCEEF6'))+circle(1,2,1,f('#DCEEF6')),
+        // Long-necked sauropod with a clear head, four legs and rounded spots.
+        ()=>path('M -10,4 Q -6,3 -4,0 Q -1,-3 2,-1 Q 3,-4 3,-7 Q 3,-10 7,-9 Q 10,-8 9,-6 Q 8,-4 6,-5 L 6,0 Q 8,4 5,5 L 5,8 L 2,8 L 2,5 L -1,5 L -1,8 L -4,8 L -4,4 Q -7,6 -10,4 Z',f('#B8BCEB'))+eye(6.3,-7.2,.85)+eye(8.4,-7,.35)+circle(.3,1,1.3,f('#DDD8F5'))+circle(-2,2,.9,f('#DDD8F5'))+path('M 6,-5.7 Q 7,-5.1 8,-5.8 M 3,6 L 3,7 M -2,6 L -2,7'),
         ()=>path('M 0,-9 C -5,-9 -8,-2 -7,4 C -6,10 6,10 7,4 C 8,-2 5,-9 0,-9 Z',f('#F8E5AC'))+path('M -7,1 L -3,-1 L -1,2 L 2,-2 L 5,1 L 7,0')+circle(-2,-5,1,f('#C6D9A9'))+circle(3,5,1.3,f('#C6D9A9'))
       ],
       nature:[
@@ -114,7 +117,7 @@
   }
 
   const THEMES=['stars','animals','nature','dino','ocean','rainbow','vehicles','shapes','school','forest'];
-  function desiredSize(state){return Math.max(4.5,Math.min(18,Number(state.decorSizeMm)||11));}
+  function desiredSize(state){return Math.max(4.5,Math.min(32,Number(state.decorSizeMm)||11));}
   function cornerPositions(page,state){
     const m=page.margins, room=Math.min(m.left,m.right,m.top,m.bottom);
     const size=Math.max(0,Math.min(desiredSize(state),(room-4)/1.2));
@@ -125,9 +128,25 @@
     const m=page.margins,W=page.widthMm,H=page.heightMm,out=[],sz=desiredSize(state);
     const place=(idx,x,y,size)=>{if(size>=4)out.push({idx,x,y,size});};
     const count=Number(state.decorCornerCount??4);
+    const intensity=Math.max(0,Math.min(3,Number(state.decorIntensity)||0));
+    if(state.decorLayout==='coloring'){
+      // Larger, non-repetitive illustrations in their own print-safe bands.
+      // Use the same motif geometry in preview, SVG and vector PDF exports.
+      const topSize=Math.min(sz,(m.top-6)/1.2,(W-12)/3),
+        bottomSize=Math.min(sz,(m.bottom-6)/1.2,(W-12)/3);
+      const offset=((page.pageNumber||1)-1)%4;
+      if(intensity&&state.decorHeader){
+        if(intensity===1)place(offset,W*.5,m.top/2,topSize);
+        else {place(offset,W*.30,m.top/2,topSize);place(offset+1,W*.70,m.top/2,topSize);}
+      }
+      if(intensity&&state.decorFooter){
+        if(intensity===3){place(offset+2,W*.30,H-m.bottom/2,bottomSize);place(offset+3,W*.70,H-m.bottom/2,bottomSize);}
+        else place(offset+2,W*.50,H-m.bottom/2,bottomSize);
+      }
+      return out;
+    }
     const corners=cornerPositions(page,state);
     if(state.decorCorners&&count>0)for(const [idx,x,y] of corners.points.slice(0,count>=4?4:2))place(idx,x,y,corners.size);
-    const intensity=Math.max(0,Math.min(3,Number(state.decorIntensity)||0));
     if(state.decorMargins&&intensity){
       const maxCount=state.printMode==='inkSaver'?intensity:intensity*2;
       const start=m.top+Math.max(12,sz*.85),end=H-m.bottom-Math.max(12,sz*.85);
@@ -148,7 +167,7 @@
   function frameBox(page,state){
     const m=page.margins;
     // A border goes just outside the text zone, leaving the art in the outer margins.
-    if(state.decorMargins){
+    if(state.decorMargins||state.decorLayout==='coloring'){
       const x=Math.max(1,m.left-1),y=Math.max(1,m.top-1);
       return {x,y,w:Math.max(1,page.widthMm-x-Math.max(1,m.right-1)),h:Math.max(1,page.heightMm-y-Math.max(1,m.bottom-1))};
     }

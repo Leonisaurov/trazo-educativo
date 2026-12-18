@@ -93,7 +93,7 @@
             </div>
             <button type="button" class="dl-item" data-dl="docx" role="menuitem">
               <strong>DOCX (Word)</strong>
-              <span>Editable en Word / LibreOffice</span>
+              <span>Word / LibreOffice · páginas como imágenes a 300 DPI</span>
             </button>
             <button type="button" class="dl-item" data-dl="svg" role="menuitem">
               <strong>SVG</strong>
@@ -127,9 +127,9 @@
         <!-- Divulgación progresiva de 3 niveles sin bloqueos globales -->
         <div class="sidebar-top">
           <div class="tier-tabs" role="tablist" aria-label="Nivel de detalle">
-            <button type="button" class="tier-tab active" data-tier="main" role="tab" aria-selected="true">Principal</button>
-            <button type="button" class="tier-tab" data-tier="customize" role="tab" aria-selected="false">Personalizar</button>
-            <button type="button" class="tier-tab" data-tier="advanced" role="tab" aria-selected="false">Avanzado</button>
+            <button type="button" class="tier-tab active" data-tier="main" id="tab-main" role="tab" aria-controls="panel-main" tabindex="0" aria-selected="true">Principal</button>
+            <button type="button" class="tier-tab" data-tier="customize" id="tab-customize" role="tab" aria-controls="panel-customize" tabindex="-1" aria-selected="false">Personalizar</button>
+            <button type="button" class="tier-tab" data-tier="advanced" id="tab-advanced" role="tab" aria-controls="panel-advanced" tabindex="-1" aria-selected="false">Avanzado</button>
           </div>
         </div>
 
@@ -137,7 +137,7 @@
           <!-- ═══════════════════════════════════════════════
                NIVEL 1: PRINCIPAL (5 pasos naturales guiados)
                ═══════════════════════════════════════════════ -->
-          <div class="tier-panel active" data-tier="main">
+          <div class="tier-panel active" data-tier="main" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
             <!-- Paso 1 -->
             <section class="step-card">
               <div class="step-head">
@@ -145,17 +145,21 @@
                 <span class="step-title">¿Qué quieres que aprenda a escribir?</span>
               </div>
               <div class="field">
-                <textarea id="inp-text" rows="2" placeholder="Escribe un nombre, palabra, oración... Ej: María"></textarea>
+                <textarea id="inp-text" aria-label="Texto para practicar" rows="2" placeholder="Escribe un nombre, palabra, oración... Ej: María"></textarea>
               </div>
               <div class="field"><button type="button" class="btn btn-sm" id="btn-demonstrate">Ver cómo se escribe</button></div>
               <details><summary>Practicar familias de letras</summary><div class="chip-list" id="letter-families"></div></details>
               <div class="chip-list" id="quick-access-chips">
-                <button type="button" class="chip" data-quick="name">Nombre</button>
-                <button type="button" class="chip" data-quick="word">Palabra</button>
-                <button type="button" class="chip" data-quick="sentence">Oración</button>
-                <button type="button" class="chip" data-quick="abc">Abecedario</button>
-                <button type="button" class="chip" data-quick="numbers">Números</button>
+                <button type="button" class="chip" data-quick="name" data-i18n="quickName">Nombre</button>
+                <button type="button" class="chip" data-quick="word" data-i18n="quickWord">Palabra</button>
+                <button type="button" class="chip" data-quick="sentence" data-i18n="quickSentence">Oración</button>
+                <button type="button" class="chip" data-quick="vowels" data-i18n="quickVowels">Vocales</button>
+                <button type="button" class="chip" data-quick="abc" data-i18n="quickAlphabet">Abecedario</button>
+                <button type="button" class="chip" data-quick="numbers" data-i18n="quickNumbers">Números</button>
+                <button type="button" class="chip" data-quick="syllables" data-i18n="quickSyllables">Sílabas</button>
+                <button type="button" class="chip" id="btn-more-templates" data-i18n="quickMore">Más plantillas…</button>
               </div>
+              <button type="button" class="btn btn-sm" id="btn-batch" data-i18n="batchOpen">Varias hojas con nombres</button>
             </section>
 
             <!-- Paso 2 -->
@@ -256,6 +260,7 @@
                 <div class="field">
                   <label for="sel-style-simple">Tipo de letra</label>
                   <select id="sel-style-simple"></select>
+                  <div class="style-quick-sample" id="style-quick-sample" aria-hidden="true"></div>
                 </div>
                 <div class="field">
                   <label for="sel-decor-simple">Decoración</label>
@@ -270,6 +275,7 @@
                     <option value="corners">Esquinas y marco</option>
                     <option value="border">Bordes ilustrados</option>
                     <option value="wide">Bordes amplios (más grandes)</option>
+                    <option value="coloring">Ilustraciones grandes para colorear</option>
                     <option value="custom">Personalizada</option>
                   </select>
                 </div>
@@ -309,7 +315,7 @@
                 <small class="quantity-hint">No incluye la preescritura ni el ejemplo grande. Las páginas se añaden automáticamente.</small>
               </div>
               <div id="auto-pages-options">
-              <div class="field"><label>Hojas mínimas</label></div>
+              <div class="field"><label>Número mínimo de hojas</label><small class="quantity-hint">Se añadirán páginas si el texto no cabe.</small></div>
               <div class="chip-list" id="pages-chips">
                 <button type="button" class="chip active" data-pages="1">1 hoja</button>
                 <button type="button" class="chip" data-pages="2">2 hojas</button>
@@ -334,10 +340,10 @@
                 <span class="step-title">Tu hoja está lista</span>
               </div>
               <div class="step-cta-group">
-                <button id="btn-step-pdf" type="button" class="btn btn-primary">Descargar</button>
+                <button id="btn-step-pdf" type="button" class="btn btn-primary" data-i18n="quickPdf">Descargar PDF</button>
                 <div class="step-cta-row">
-                  <button id="btn-step-print" type="button" class="btn">Imprimir</button>
-
+                  <button id="btn-step-print" type="button" class="btn" data-i18n="print">Imprimir</button>
+                  <button id="btn-step-more" type="button" class="btn" data-i18n="quickFormats">Otros formatos</button>
                 </div>
               </div>
             </section>
@@ -346,7 +352,7 @@
           <!-- ═══════════════════════════════════════════════
                NIVEL 2: PERSONALIZAR (controles claros e independientes)
                ═══════════════════════════════════════════════ -->
-          <div class="tier-panel" data-tier="customize">
+          <div class="tier-panel" data-tier="customize" id="panel-customize" role="tabpanel" aria-labelledby="tab-customize" hidden>
             <!-- Estilos visuales -->
             <section class="accordion open">
               <button type="button" class="accordion-head">
@@ -502,7 +508,7 @@
                 <div class="row-2">
                   <div class="field">
                     <label for="rng-decor-size"><span>Tamaño</span><span id="out-decor-size">8 mm</span></label>
-                    <input id="rng-decor-size" type="range" min="5" max="15" step="0.5" value="8">
+                    <input id="rng-decor-size" type="range" min="5" max="32" step="0.5" value="8">
                   </div>
                   <div class="field">
                     <label for="rng-decor-int"><span>Cantidad</span><span id="out-decor-int">2/3</span></label>
@@ -563,7 +569,7 @@
           <!-- ═══════════════════════════════════════════════
                NIVEL 3: AVANZADO (parámetros técnicos)
                ═══════════════════════════════════════════════ -->
-          <div class="tier-panel" data-tier="advanced">
+          <div class="tier-panel" data-tier="advanced" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
             <section class="accordion open">
               <button type="button" class="accordion-head">
                 <span>Trazos y puntos</span>
@@ -644,7 +650,7 @@
             </section>
           </div>
 
-          <div class="privacy-badge">100% privado · Sin servidores · Funciona sin conexión</div>
+          <div class="privacy-badge" data-i18n="privacyNote">Tu hoja se guarda en este dispositivo. No necesitas una cuenta.</div>
         </div>
       </aside>
 
@@ -677,7 +683,7 @@
 
         <div id="guide-warning" class="overflow-banner" role="status" style="display:none;"></div>
         <div id="overflow-banner" class="overflow-banner" style="display:none;" data-i18n="overflowWarning"></div>
-        <div id="preview-stage" class="preview-stage"></div>
+        <div id="preview-stage" class="preview-stage" aria-label="Vista previa de la hoja" data-loading-label="Preparando tu hoja…"></div>
       </main>
     </div>
   </div>
@@ -744,7 +750,8 @@
       </div>
       <div class="modal-body">
         <div id="projects-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div style="display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <button id="btn-new-sheet" type="button" class="btn btn-sm" data-i18n="newSheet">Nueva hoja</button>
           <button id="btn-clear-all" type="button" class="btn btn-sm btn-coral">Borrar datos locales</button>
         </div>
       </div>
@@ -799,6 +806,18 @@
     <h2 id="demo-title">Cómo se escribe</h2><p id="demo-instruction">Observa el lápiz. Después intenta escribir sin ayuda.</p>
     <select id="demo-letter" aria-label="Letra"></select><svg id="demo-svg" viewBox="0 0 140 140" style="display:block;width:100%;height:220px" aria-label="Demostración del recorrido"></svg>
     <p id="demo-status" role="status"></p><div class="chip-list"><button type="button" class="btn" id="demo-play">Reproducir</button><button type="button" class="btn" id="demo-next">Siguiente trazo</button><button type="button" class="btn" id="demo-close">Cerrar</button></div>
+  </dialog>
+  <dialog id="batch-dialog" class="batch-dialog" aria-labelledby="batch-title">
+    <h2 id="batch-title" data-i18n="batchTitle">Hojas personalizadas por nombre</h2>
+    <p data-i18n="batchDescription">Escribe un nombre por línea (hasta 50). Crearemos un PDF para cada nombre con el método, letra y diseño actuales, en un ZIP. La lista no se guarda ni se envía.</p>
+    <label for="batch-names" data-i18n="batchNames">Lista de nombres</label>
+    <textarea id="batch-names" rows="7" maxlength="6000" placeholder="Ana&#10;Luis&#10;María"></textarea>
+    <progress id="batch-progress" value="0" max="1" hidden></progress>
+    <p id="batch-status" role="status" aria-live="polite"></p>
+    <div class="batch-actions">
+      <button type="button" class="btn" id="batch-close" data-i18n="batchClose">Cerrar</button>
+      <button type="button" class="btn btn-primary" id="batch-generate" data-i18n="batchDownload">Descargar ZIP</button>
+    </div>
   </dialog>
   <div id="print-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

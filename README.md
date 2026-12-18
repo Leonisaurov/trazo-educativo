@@ -1,4 +1,4 @@
-# Trazo v9 — Hojas de escritura y preescritura
+# Trazo v17.1 — Hojas de escritura y preescritura
 
 PWA estática, sin compilación ni dependencias en tiempo de ejecución. La edición y los datos se manejan localmente.
 
@@ -11,6 +11,37 @@ python3 -m http.server 8000
 ```
 
 Ve a http://localhost:8000. El navegador decide cuándo es posible mostrar la solicitud nativa de instalación. En Safari móvil, usa Compartir → Añadir a pantalla de inicio.
+
+
+## v17.1 — Uso en casa y en el aula
+
+- La acción principal descarga directamente el PDF. Imprimir y Otros formatos quedan como acciones secundarias; los formatos anteriores se conservan.
+- Vocales tiene un acceso directo; al elegir Nombre o Palabra, se selecciona el texto de ejemplo para escribir sobre él inmediatamente.
+- «Nueva hoja», dentro de Proyectos, permite empezar de cero tras confirmar, sin borrar los proyectos guardados ni las preferencias de idioma y tema.
+- Etiquetas de generación por nombres aptas para familias y grupos. Aviso claro del guardado local de la hoja.
+- Caché PWA 17.1.0.
+
+## v17 — Revisión de experiencia docente
+
+- Las tres pestañas son paneles excluyentes también en escritorio; se eliminaron reglas móviles que mantenían visible Principal e impedían abrir otros controles. Se añadieron navegación por teclado y relaciones ARIA.
+- Plantillas bilingües coherentes con el método de práctica seleccionado. Abecedario, oraciones y nombre de ejemplo caben en una hoja carta predeterminada; las plantillas largas no activan guías incompatibles por defecto. En textos introducidos manualmente se mantiene la advertencia si las ayudas solicitadas no caben.
+- El espacio para escritura independiente nunca elimina un ejercicio obligatorio; puede necesitar páginas adicionales. Los grupos de letras/números se equilibran sin reducir automáticamente el tamaño de letra.
+- Las flechas configuradas para la primera palabra no se extienden al resto de la frase. Las convenciones propias de los glifos se conservaron; la validación geométrica no equivale a certificación docente.
+- Vista previa del estilo de letra, accesos a sílabas y más plantillas, y estado de carga de las hojas.
+- Modo Para colorear con distribución de dibujos grandes en bandas superior e inferior reservadas (selección automática al pasar desde Bordes ilustrados; se puede cambiar). Dinosaurios redibujados y motivos vectoriales compartidos por PDF y SVG.
+- Hojas por alumno: hasta 50 líneas, un PDF individual por nombre en un ZIP. No se modifica el proyecto ni se almacenan los nombres. Los nombres duplicados reciben índices distintos. Límite de 80 MB de datos PDF por lote; si hay caracteres no admitidos, se avisa sin generar un archivo incompleto. Si alguna hoja requiere revisar guías, el diálogo indica sus números.
+- La descarga Word se describe como composición en imágenes de alta resolución, no como trazos nativos editables.
+- Caché de PWA renovada a 17.0.0. La versión publicada no cambia hasta desplegar los archivos estáticos.
+
+Pruebas de regresión: todos los archivos `tests/test-*.mjs`, incluidas las 34 combinaciones de plantillas y los ZIP de alumnos. Para la prueba real de interfaz:
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node tests/browser-smoke.mjs
+```
+
+La prueba de navegador es opcional y no agrega ninguna dependencia a la PWA. La instalación física, la impresión real y la revisión pedagógica profesional siguen pendientes.
 
 ## Cambios en la v7
 
