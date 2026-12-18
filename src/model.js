@@ -98,6 +98,7 @@
       independentRatio: 20, // 0..100% filas sin ayuda en cuadernillo/práctica
 
       helpPreset: 'progressive',
+      showMovementNumbers: false,
       arrowPlacement: prog.arrowPlacement,
       showModelBanner: prog.showModelBanner,
       showLegend: prog.showLegend,
@@ -276,6 +277,7 @@
       merged.includePrewriting = true;
       merged.practiceGoal = merged.pattern==='independent'?'copy':merged.pattern==='autonomy'?'trace-and-write':'trace';
     }
+    merged.showMovementNumbers=Boolean(merged.showMovementNumbers);
     merged.writingRows=Math.max(0,Math.min(200,Math.floor(Number(merged.writingRows)||0)));
     if(raw?.fillPage===false&&raw.writingRows==null)merged.writingRows=3;
     if(merged.writingRows)merged.fillPage=false;

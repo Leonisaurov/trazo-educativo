@@ -315,6 +315,7 @@
     const hasFont = Boolean(state.customFontFamily);
     if ($('custom-font-warning')) $('custom-font-warning').style.display = hasFont ? 'block' : 'none';
     if ($('btn-clear-font')) $('btn-clear-font').style.display = hasFont ? 'inline-flex' : 'none';
+    syncArrowNumberControl();
     ['g-arrows-on', 'g-numbers-on', 'g-start-on', 'g-end-on', 'g-lift-on'].forEach((id) => {
       if ($(id)) $(id).disabled = hasFont;
     });
@@ -348,7 +349,15 @@
     syncInputsFromState();regenerate();
   }
 
+  function syncArrowNumberControl() {
+    const input=$('chk-number-arrows');
+    if(!input)return;
+    input.checked=Boolean(state.showMovementNumbers);
+    input.disabled=Boolean(state.customFontFamily)||!state.guides?.arrows?.enabled||state.guides.arrows.scope==='none';
+  }
+
   function syncActiveCards() {
+    syncArrowNumberControl();
     syncDecorControls();
     document.querySelectorAll('#goal-grid .goal-card').forEach((c) => {
       const selected=c.dataset.goal===state.practiceGoal;
@@ -978,6 +987,7 @@
       else {state.helpPreset='custom';syncInputsFromState();if(id==='sel-help-quick'){switchTier('customize');const select=$('sel-help-preset');select?.closest('.accordion')?.classList.add('open');select?.focus();}scheduleSave();}
     });
     bindInput('sel-arrow-placement', 'arrowPlacement', 'str');
+    bindInput('chk-number-arrows', 'showMovementNumbers', 'bool');
     bindGuide('arrows', 'g-arrows-on', 'g-arrows-sc');
     bindGuide('numbers', 'g-numbers-on', 'g-numbers-sc');
     bindGuide('startDot', 'g-start-on', 'g-start-sc');

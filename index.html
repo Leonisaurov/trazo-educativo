@@ -196,6 +196,11 @@
                   <option value="custom">Configuración personalizada</option>
                 </select>
               </div>
+              <label class="check-row">
+                <span data-i18n="numberArrows">Numerar las flechas de las letras (1, 2, 3…)</span>
+                <input type="checkbox" id="chk-number-arrows" aria-describedby="number-arrows-hint">
+              </label>
+              <small id="number-arrows-hint" class="quantity-hint" data-i18n="numberArrowsHint">Indica el orden de cada movimiento, sin implicar que haya que levantar el lápiz.</small>
             </section>
 
             <!-- Preescritura: configuración independiente del método de escritura -->
@@ -412,7 +417,7 @@
                     <select id="g-arrows-sc"></select>
                   </div>
                   <div class="guide-row">
-                    <label><input id="g-numbers-on" type="checkbox"> Números de orden</label>
+                    <label><input id="g-numbers-on" type="checkbox"> <span data-i18n="strokeOrder">Números de trazos</span></label>
                     <select id="g-numbers-sc"></select>
                   </div>
                   <div class="guide-row">

@@ -29,7 +29,7 @@
     const path=(d,fill='none',stroke=st,width=sw)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const circle=(x,y,r,fill,stroke=st)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
     const el=(x,y,rx,ry,fill,stroke=st)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-    const poly=(points,fill)=>`<polygon points="${points}" fill="${fill}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    const poly=(points,fill)=>path('M '+points.trim().split(/\s+/).join(' L ')+' Z',fill);
     const rect=(x,y,w,h,r,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${st}" stroke-width="${sw}"/>`;
     const eye=(x,y,r=.65)=>circle(x,y,r,st,'none');
     const cheeks=(x,y)=>el(x,y,1.15,.64,col?'#F3A8A3':'#FFFFFF',col?'none':st);
@@ -52,8 +52,8 @@
         ()=>el(-3,-5,2.5,5,f('#F2E1D5'))+el(3,-5,2.5,5,f('#F2E1D5'))+el(-3,-5,1.15,3.3,f('#F2AFB7'))+el(3,-5,1.15,3.3,f('#F2AFB7'))+el(0,3,7,5.9,f('#F2E1D5'))+eye(-2.7,2)+eye(2.7,2)+cheeks(-4.3,4)+cheeks(4.3,4)+path('M -1,3.3 L 1,3.3 L 0,4.5 Z',f('#F2AFB7'))+path('M 0,4.5 Q -1,6 -2,5 M 0,4.5 Q 1,6 2,5')
       ],
       dino:[
-        // Rounded, original T. rex: silhouette, separate belly, tiny arms and face.
-        ()=>path('M -9,5 Q -5,4 -4,0 Q -4,-3 -2,-4 L -2,-6 Q -2,-9 3,-9 Q 8,-9 9,-5 Q 10,-2 7,-1 L 4,-1 Q 3,0 3,2 L 5,6 Q 7,6 7,8 L 2,8 L 0,5 L -2,8 L -6,8 L -4,4 Q -6,7 -9,5 Z',f('#A5CE97'))+path('M -3,0 Q 0,-1 2,1 Q 3,3 1,5 L -2,5 Q -4,4 -3,0 Z',f('#E5E9AD'))+eye(4,-6,1)+eye(7,-5,.35)+path('M 3,-3 Q 6,-1.7 8,-3 M 1,0 Q 3,1 4,0.7 M 1,1 Q 3,2 4,1.7 M -3,6 L -2,7 M 3,6 L 4,7')+circle(-5,2,.7,f('#D8E6A3')),
+        // Friendly T. rex in profile: large jaw, counterbalancing tail, tiny two-fingered arms and two powerful legs.
+        ()=>path('M -2,2 Q -3,5 -4,6 L -3,7 Q -1,7 -1,8.5 L -6,8.5 L -6.5,7 L -5,3 Z',f('#76B482'))+path('M -10,0.5 Q -6,1 -4,-2 Q -2,-4 0,-4.5 L 0,-6 Q 0,-9 4.2,-9 L 7.5,-8.3 Q 10,-7.8 10,-5.5 L 10,-3.2 Q 9.8,-1.7 7.3,-1.5 L 4.4,-1.5 Q 3.2,0 3.6,2 Q 5,4.5 2.2,6 L 3,7.2 Q 5.8,7.2 5.8,9 L 0.2,9 Q -1,8.8 -1.2,7 L -2,4.6 Q -6,4.2 -10,0.5 Z',f('#A5CE97'))+path('M -2.7,-0.3 Q 0,-2 2,0 Q 3,2 1,3.5 Q -1,4.5 -2.5,2 Z',f('#E2E9B5'))+path('M -.2,2 Q 1.5,2.2 2.8,1.3 M 2.8,1.3 L 4,1.5 M 2.8,1.3 L 3.8,.5 M -1.8,4.5 Q .6,3.3 1.8,4.5 M 2.5,8 L 2.5,8.8 M 4.1,8 L 4.1,8.8')+path('M 3.8,-3.7 Q 6.8,-2.7 9.6,-4.1')+poly('6,-3.1 6.7,-2.2 7.3,-3.2',f('#FFFFFF'))+eye(3.8,-6.3,1.25)+circle(4.15,-6.65,.34,'#FFFFFF','none')+eye(8.3,-6.1,.36),
         // Stegosaurus: recognizable broad back plates and a smiling, small head.
         ()=>path('M -7,0 L -8,-3 L -5,-2 L -4,-7 L -1,-4 L 1,-9 L 4,-4 L 6,-6 L 7,-1 Z',f('#EDAB72'))+path('M -10,2 Q -7,2 -6,-1 Q -3,-4 1,-3 Q 5,-3 7,0 Q 10,0.3 9,3 Q 8,5 5,4 L 4,8 L 1,8 L 1,5 L -2,5 L -3,8 L -6,8 L -5,4 Q -8,4 -10,2 Z',f('#A8CDE0'))+eye(7.3,1.4,.85)+path('M 7,3 Q 8,3.6 9,2.8')+circle(-2,.6,1.25,f('#DCEEF6'))+circle(1,2,1,f('#DCEEF6')),
         // Long-necked sauropod with a clear head, four legs and rounded spots.
@@ -67,9 +67,18 @@
         sun
       ],
       ocean:[
-        ()=>path('M -5,0 Q -9,-7 -9,0 Q -9,7 -5,0 Z',f('#EDA776'))+el(1,0,7,5.5,f('#F2CB8E'))+path('M -2,-4 Q 0,0 -2,4 L 1,5 Q 4,0 1,-5 Z',f('#FFFFFF'))+eye(5,-1)+smile(5,1.5),
+        // A recognizable fish: forked tail behind the body, fins, gill and side fin.
+        ()=>path('M -5,-.7 L -9.6,-5.2 L -8.2,0 L -9.6,5.2 L -5,.7 Z',f('#F1A475'))+path('M -3,-3.7 Q -1,-7.8 3,-7 L 5,-3.2 Z',f('#F4B685'))+path('M -1,4 Q 1,7.5 4.5,6 L 5,3.5 Z',f('#F4B685'))+path('M -6,0 C -3,-5.8 3.5,-6.2 7.3,-3.2 Q 10.8,0 7.3,3.2 C 3.5,6.2 -3,5.8 -6,0 Z',f('#F8D58B'))+path('M 3.8,-4.1 Q 1.7,0 3.8,4.1 M -.5,-3.9 Q -2,0 -.5,3.9')+path('M 2,1 Q 0,4 -2.1,2.2 Q -.5,.2 2,1 Z',f('#F1A475'))+eye(5.9,-1.1,1.05)+circle(6.2,-1.45,.3,'#FFFFFF','none')+path('M 7.2,1.1 Q 8.3,1.5 8.9,.9'),
+
         ()=>el(-5,-4,2.8,2,f('#A9CFAB'))+el(-5,4,2.8,2,f('#A9CFAB'))+el(3,-4,2.8,2,f('#A9CFAB'))+el(3,4,2.8,2,f('#A9CFAB'))+el(6,0,3.4,2.7,f('#A9CFAB'))+el(-1,0,6.3,5.1,f('#CEDC9D'))+path('M -4,-2 L 0,-3.5 L 3,-1 L 2,3 L -2,3 Z M -4,-2 L -6,-3 M 0,-3.5 L 0,-5 M 3,-1 L 5,-2 M 2,3 L 3,5 M -2,3 L -4,5')+eye(7,-.5),
-        ()=>path('M -6,0 C -9,4 -8,8 -5,7 Q -3,7 -3,4 Q -3,9 0,8 Q 3,8 2,4 Q 3,8 6,7 Q 10,6 6,0 C 10,-5 5,-9 0,-9 C -5,-9 -10,-5 -6,0 Z',f('#CDBBEA'))+eye(-2,-2)+eye(2,-2)+smile(0,0)+cheeks(-4,0)+cheeks(4,0),
+        // Eight rounded arms, drawn behind the head; no ambiguous extra appendages.
+        ()=>{let arms='';for(const sign of [-1,1]){
+          const X=x=>sign*x;
+          arms+=path(`M ${X(4)},-.5 C ${X(7)},-1 ${X(9)},-.5 ${X(9.5)},1 Q ${X(10)},3 ${X(8.2)},3 Q ${X(7.8)},3 ${X(7.5)},2 Q ${X(7)},1 ${X(4.3)},2 Z`,f('#BFA6E1'));
+          arms+=path(`M ${X(3.5)},.5 C ${X(6.4)},1 ${X(9)},3.2 ${X(8.5)},5.4 Q ${X(8.1)},7.2 ${X(6.7)},6.2 Q ${X(6.4)},5.7 ${X(6.7)},4.8 Q ${X(6)},3 ${X(3)},3 Z`,f('#CDBBEA'));
+          arms+=path(`M ${X(2)},1.1 C ${X(4)},2.8 ${X(6)},5.2 ${X(5.6)},7.6 Q ${X(5)},9.2 ${X(3.8)},8.3 Q ${X(3.4)},7.9 ${X(3.7)},7.2 Q ${X(3.8)},5 ${X(1)},3.1 Z`,f('#CDBBEA'));
+          arms+=path(`M ${X(.4)},1.5 Q ${X(2.6)},4.1 ${X(2.5)},7.9 Q ${X(2.4)},10 ${X(.9)},9.1 Q ${X(.1)},8.7 ${X(.7)},7.6 Q ${X(.5)},5 ${X(.1)},3.2 Z`,f('#CDBBEA'));
+        }return arms+path('M -6,0 C -8,-4 -4.5,-8.6 0,-8.6 C 4.5,-8.6 8,-4 6,0 Q 5,3.2 0,3.3 Q -5,3.2 -6,0 Z',f('#CDBBEA'))+eye(-2.2,-2,1)+eye(2.2,-2,1)+smile(0,.3)+cheeks(-4,.2)+cheeks(4,.2);},
         ()=>path('M -8,4 C -10,-1 -7,-6 -4,-5 C -4,-9 1,-9 2,-6 C 6,-8 10,-3 8,4 L 0,8 Z',f('#F5C7B2'))+path('M 0,8 L -6,-3 M 0,8 L -2,-6 M 0,8 L 3,-5 M 0,8 L 7,-2')
       ],
       rainbow:[
@@ -87,7 +96,8 @@
       shapes:[()=>circle(0,0,7,f('#B8DCD8')),()=>poly('0,-8 8,7 -8,7',f('#F6D68E')),()=>rect(-7,-7,14,14,2,f('#C6B8E8')),heart],
       school:[
         ()=>poly('-7,4 3,-7 7,-3 -3,8 -8,9',f('#F6D17D'))+poly('-7,4 -3,8 -8,9',f('#F4DCC3'))+poly('-8,9 -7,6 -5,8',f('#7D8B8B'))+poly('3,-7 5,-9 9,-5 7,-3',f('#EBA6B1'))+path('M -5,5 L 5,-5'),
-        ()=>path('M 0,-5 Q -4,-9 -9,-7 L -9,6 Q -4,4 0,8 Q 4,4 9,6 L 9,-7 Q 4,-9 0,-5 Z',f('#E7C8A7'))+path('M 0,-5 V 8 M -7,-4 Q -4,-5 -2,-3 M -7,-1 Q -4,-2 -2,0 M 2,-3 Q 5,-5 7,-4 M 2,0 Q 5,-2 7,-1'),
+        // Open book with an actual cover, spine and stacked page edges.
+        ()=>path('M 0,-5.8 Q -4,-9 -9.5,-7 L -9.5,7 Q -4.8,6 0,9 Q 4.8,6 9.5,7 L 9.5,-7 Q 4,-9 0,-5.8 Z',f('#719DAF'))+path('M 0,-5.8 Q -4.2,-8 -8,-6.7 L -8,5.7 Q -4,4.9 0,7.4 Q 4,4.9 8,5.7 L 8,-6.7 Q 4.2,-8 0,-5.8 Z',f('#E8D9B9'))+path('M 0,-5.8 Q -4.1,-9 -8,-7.6 L -8,4.4 Q -3.8,3.5 0,6.3 Q 3.8,3.5 8,4.4 L 8,-7.6 Q 4.1,-9 0,-5.8 Z',f('#FFF9EA'))+path('M 0,-5.8 V 7.4 M -6.4,-4.8 Q -4,-5.3 -1.8,-3.8 M -6.4,-2.3 Q -4,-2.8 -1.8,-1.3 M -6.4,.2 Q -4,-.3 -1.8,1.2 M 1.8,-3.8 Q 4,-5.3 6.4,-4.8 M 1.8,-1.3 Q 4,-2.8 6.4,-2.3 M 1.8,1.2 Q 4,-.3 6.4,.2'),
         ()=>path('M -3,-6 C -3,-10 3,-10 3,-6', 'none')+rect(-7,-6,14,14,3,f('#C3B9E9'))+rect(-5,1,10,5,1.5,f('#F5D18F'))+path('M -5,-2 H 5')+circle(0,-1,.7,f('#FFFFFF')),
         ()=>rect(-9,-3,18,6,1,f('#F6D494'))+path('M -6,-3 V 0 M -3,-3 V -1 M 0,-3 V 1 M 3,-3 V -1 M 6,-3 V 0')
       ],
@@ -95,7 +105,8 @@
         ()=>path('M -8,-8 L -1,-4 L 1,-4 L 8,-8 L 8,1 Q 6,7 0,9 Q -6,7 -8,1 Z',f('#E9AB7F'))+path('M -8,0 Q -4,-1 0,4 Q 4,-1 8,0 Q 6,7 0,9 Q -6,7 -8,0 Z',f('#FFF0D9'))+eye(-3,0)+eye(3,0)+circle(0,4.7,.9,st,'none')+smile(0,6),
         ()=>rect(-2,0,4,8,1.5,f('#F4E5CA'))+path('M -9,1 C -9,-5 -5,-9 0,-9 C 5,-9 9,-5 9,1 Z',f('#ECA6A3'))+circle(-4,-3,1.5,f('#FFFFFF'))+circle(2,-5,1.8,f('#FFFFFF'))+circle(5,-1,1.2,f('#FFFFFF')),
         ()=>path('M -7,-3 L -7,-8 L -2,-5 L 2,-5 L 7,-8 L 7,-3 C 10,2 8,8 0,8 C -8,8 -10,2 -7,-3 Z',f('#C9AD95'))+circle(-3,-1,3,f('#F5E3BE'))+circle(3,-1,3,f('#F5E3BE'))+eye(-3,-1,1)+eye(3,-1,1)+poly('0,1 -1.2,2 0,3.5 1.2,2',f('#F7D18C'))+path('M -3,5 Q -2,6 -1,5 M 1,5 Q 2,6 3,5'),
-        ()=>path('M -9,3 L -8,-1 L -5,-2 L -6,-6 L -2,-5 L 0,-9 L 2,-5 L 5,-7 L 5,-3 L 8,-2 L 7,1 Q 11,4 8,5 L 4,7 L -6,7 Z',f('#C9AD95'))+path('M -1,5 Q 0,1 3,0 Q 7,0 9,3 Q 11,5 7,6 L 3,7 Z',f('#F7DFC2'))+eye(5,2.3)+circle(9,3.5,.75,st,'none')+smile(5,5)
+        // Hedgehog in profile, with a round spiny back, pointed face and little feet.
+        ()=>el(-5,6.1,2,1.25,f('#CFAC8E'))+el(2,6.1,2,1.25,f('#CFAC8E'))+path('M -9.4,3 L -9.8,.2 L -8.7,-1.2 L -9.5,-3.5 L -7,-3.8 L -7.1,-6.3 L -4.8,-5.8 L -3.6,-8 L -1.4,-6.9 L .2,-8.7 L 2,-6.5 L 4.1,-7.2 L 4.6,-4.6 L 6.6,-4.4 L 5.8,-1.7 L 7,0 L 4.8,4.7 Q 1.2,7 -4.5,6.8 Q -8.8,6.2 -9.4,3 Z',f('#B58C75'))+path('M 1.3,4.9 Q -.1,3.2 1.2,.2 Q 1.8,-2.2 3.4,-2 Q 5,-1.8 5.5,.7 L 9.5,2.8 Q 10.2,3.6 8.7,4.4 Q 5.2,6.6 1.3,4.9 Z',f('#F4D7B8'))+path('M 2.1,.2 Q 1,-1.6 2.5,-1.9 Q 4,-1.8 3.6,-.1',f('#EAC0A9'))+eye(5.5,1.2,.85)+circle(9.3,3.05,.8,st,'none')+path('M 6,3.8 Q 7,4.4 8.1,3.8 M -6.5,-.4 L -5.7,-2.2 M -4.3,2 L -3.5,.2 M -2.6,-3 L -1.8,-4.8 M -.5,1.2 L .2,-.5')
       ]
     };
     const set=variants[theme];if(!set)return '';

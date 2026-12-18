@@ -256,8 +256,8 @@
           } else if (item.arrow) drawArrow(item.arrow, sw);
           if (Array.isArray(item.movementNumbers) && item.movementNumbers.length) {
             for (const mn of item.movementNumbers) {
-              drawCircle(mn.x, mn.y, mn.r, '#FFFFFF', colors.muted, 0.18, 1);
-              drawText(mn.label, mn.x, mn.y + mn.r * 0.36, mn.r * 1.12, colors.muted, true, 'center', 1);
+              drawCircle(mn.x, mn.y, mn.r, colors.numBg, colors.arrow, 0.24, 1);
+              drawText(mn.label, mn.x, mn.y + mn.r * 0.36, mn.r * 1.28, colors.numFg, true, 'center', 1);
             }
           }
           if (item.penLift) {
@@ -390,7 +390,7 @@
         for(const c of b.cells||[]){
           const z=c.box;
           drawRect(z.x,z.y,z.w,z.h,'#FFFFFF',colors.line,.18,null,1);
-          drawText(c.stage===null?c.ch:`${c.ch} · ${c.stage+1}/${c.total}`,z.x+2,z.y+3.9,3.3,colors.text,true,'left',1);
+          drawText(c.stage===null?c.ch:`${c.ch} · ${state.showMovementNumbers?(lang==='en'?'stroke ':'trazo '):''}${c.stage+1}/${c.total}`,z.x+2,z.y+3.9,3.3,colors.text,true,'left',1);
           if(c.stage!==null)for(const st of c.previous)drawSegs(st.segs,colors.trace,.68,null,.55);
           for(const st of c.glyph.strokes)drawSegs(st.segs,colors.solid,.68,null,1);
           drawResolvedAnnotations(c.resolved,c.glyph.scale);

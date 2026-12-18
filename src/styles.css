@@ -1,13 +1,15 @@
 /* Trazo — Estilos modernos, suaves, educativos y adaptativos */
 :root {
+  color-scheme: light;
   --bg: #FBF8F3;
   --surface: #FFFFFF;
   --surface-alt: #F3EEE5;
   --border: #E6DFD3;
   --text: #27322E;
-  --muted: #62706B;
+  --muted: #586761;
   --accent: #3D7A68;
   --accent-hover: #316455;
+  --accent-on: #FFFFFF;
   --accent-soft: #E5F0EC;
   --coral: #D96B4F;
   --coral-soft: #FBEBE6;
@@ -21,6 +23,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #171D1B;
   --surface: #202825;
   --surface-alt: #29332F;
@@ -29,6 +32,7 @@
   --muted: #A2B0AB;
   --accent: #5EA690;
   --accent-hover: #71B9A3;
+  --accent-on: #13251F;
   --accent-soft: #263B34;
   --coral: #E68268;
   --coral-soft: #3B2823;
@@ -111,7 +115,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
 }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-coral {
@@ -385,7 +389,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .chip.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
 }
 
 .notice-box {
@@ -707,7 +711,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   width: 22px; height: 22px;
   border-radius: 50%;
   background: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
   font-size: 0.74rem;
   font-weight: 800;
   display: inline-flex;
@@ -846,7 +850,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .page-pill.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--accent-on);
 }
 .page-pill .pill-del {
   border: none;
@@ -877,7 +881,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .download-menu-wrap .caret { width: 12px; height: 12px; margin-left: 2px; opacity: 0.9; }
 .download-dropdown {
   position: absolute; top: calc(100% + 6px); right: 0; width: 248px;
-  background: var(--surface, #ffffff); color: var(--ink, #1f2a26);
+  background: var(--surface); color: var(--text);
   border: 1px solid var(--border, #d8e2dd); border-radius: 12px;
   box-shadow: 0 12px 28px rgba(20, 35, 30, 0.16);
   padding: 6px; z-index: 200; display: none; flex-direction: column; gap: 2px;
@@ -890,8 +894,8 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   font-size: 13px;
 }
 .dl-item:hover { background: var(--surface-alt, #f1f6f3); }
-.dl-item.dl-primary { background: rgba(61, 122, 104, 0.10); }
-.dl-item.dl-primary:hover { background: rgba(61, 122, 104, 0.18); }
+.dl-item.dl-primary { background: var(--accent-soft); }
+.dl-item.dl-primary:hover { background: var(--surface-alt); }
 .dl-item strong { font-size: 13px; font-weight: 700; }
 .dl-item span { font-size: 11px; color: var(--muted, #5f7069); }
 .dl-sep { height: 1px; background: var(--border, #e2e9e5); margin: 4px 2px; }
@@ -901,21 +905,22 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .dl-sublabel { font-weight: 700; min-width: 28px; }
 .dl-subrow select {
   padding: 3px 4px; font-size: 11px; border-radius: 6px;
-  border: 1px solid var(--border, #cfd9d4); background: var(--surface, #fff); color: inherit;
+  border: 1px solid var(--border, #cfd9d4); background: var(--surface); color: var(--text);
 }
 .dl-all { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted, #5f7069); white-space: nowrap; }
 .dl-go {
   margin-left: auto; padding: 3px 8px; font-size: 11px; font-weight: 600;
-  border: 0; border-radius: 6px; background: var(--primary, #3d7a68); color: #fff; cursor: pointer;
+  border: 0; border-radius: 6px; background: var(--accent-soft); color: var(--text); cursor: pointer;
 }
 .dl-others {
   display: flex; align-items: center; gap: 5px; padding: 5px 8px; font-size: 11px; color: var(--muted, #5f7069);
 }
 .dl-mini {
-  border: 1px solid var(--border, #d8e2dd); background: var(--surface-alt, #f5f8f6);
-  color: inherit; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border, #d8e2dd); background: var(--surface-alt);
+  color: var(--text); border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
 }
-.dl-mini:hover { background: var(--border, #e0eae5); }
+.dl-mini:hover, .dl-go:hover { background: var(--border); }
+.download-dropdown button:focus-visible, .download-dropdown select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Secondary worksheet actions share one row; the PDF has its own primary button. */
 .step-cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1000,7 +1005,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 /* A single source of truth for tier visibility, on desktop and touch devices. */
 .tier-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tier-panel[hidden] { display: none; }
-.style-quick-sample { min-height: 38px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.style-quick-sample { min-height: 38px; display: grid; place-items: center; background: #fff; color: #27322E; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
 .style-quick-sample svg { display: block; width: 100%; max-height: 52px; }
 /* The preview worker may need time to prepare geometry. Never show an unexplained blank page. */
 .preview-stage:empty::before, .sheet-card[aria-busy="true"]:empty::before {

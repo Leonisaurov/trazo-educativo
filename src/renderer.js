@@ -193,8 +193,8 @@
       }
       if (Array.isArray(item.movementNumbers) && item.movementNumbers.length) {
         for (const mn of item.movementNumbers) {
-          out += `<circle cx="${mn.x.toFixed(2)}" cy="${mn.y.toFixed(2)}" r="${mn.r.toFixed(2)}" fill="#FFFFFF" stroke="${colors.muted}" stroke-width="0.18" stroke-dasharray="0.5 0.4"/>`;
-          out += `<text x="${mn.x.toFixed(2)}" y="${(mn.y + mn.r * 0.36).toFixed(2)}" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="${(mn.r * 1.18).toFixed(2)}" font-weight="700" fill="${colors.muted}">${esc(mn.label)}</text>`;
+          out += `<circle class="arrow-number" cx="${mn.x.toFixed(2)}" cy="${mn.y.toFixed(2)}" r="${mn.r.toFixed(2)}" fill="${colors.numBg}" stroke="${colors.arrow}" stroke-width="0.24"/>`;
+          out += `<text x="${mn.x.toFixed(2)}" y="${(mn.y + mn.r * 0.36).toFixed(2)}" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="${(mn.r * 1.28).toFixed(2)}" font-weight="800" fill="${colors.numFg}">${esc(mn.label)}</text>`;
         }
       }
       if (item.penLift) {
@@ -349,7 +349,7 @@
       for(const c of b.cells||[]){
         const z=c.box;
         svg+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="1.6" fill="white" stroke="${colors.line}" stroke-width=".18"/>`;
-        const label=c.stage===null?c.ch:`${c.ch} · ${c.stage+1}/${c.total}`;
+        const label=c.stage===null?c.ch:`${c.ch} · ${state.showMovementNumbers?(lang==='en'?'stroke ':'trazo '):''}${c.stage+1}/${c.total}`;
         svg+=`<text x="${z.x+2}" y="${z.y+3.9}" font-family="system-ui,sans-serif" font-size="3.3" font-weight="700" fill="${colors.text}">${esc(label)}</text>`;
         if(c.stage!==null) for(const st of c.previous)svg+=`<path d="${st.d}" fill="none" stroke="${colors.trace}" stroke-width=".68" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
         for(const st of c.glyph.strokes)svg+=`<path d="${st.d}" fill="none" stroke="${colors.solid}" stroke-width=".68" stroke-linecap="round" stroke-linejoin="round"/>`;

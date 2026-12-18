@@ -436,8 +436,32 @@
     const groups=ranges && ranges.at(-1)[1]===segs.length ? ranges : segs.map((_,i)=>[i,i+1]);
     return groups.map(([a,b],i)=>movementFromSegments(segs.slice(a,b),i)).filter(Boolean);
   }
+  function countArrowMovements(glyph, before=glyph.strokes.length) {
+    return glyph.strokes.slice(0,before).reduce((count,stroke,i)=>{
+      const length=polyArcLengths(sampleStrokePts(stroke.segs,32)).at(-1)||0;
+      return count+(length<Math.max(.9,(glyph.scale||.2)*5)?0:pedagogicalMovements(glyph,stroke,i).length);
+    },0);
+  }
+  // A badge must remain close to its own arrow tail (and closer to it than
+  // competing arrows). Reserve it together with the arrow rather than
+  // scattering ambiguous numbers around the glyph afterwards.
+  function badgeForArrow(a,segs,r,allPolys,circles,previous,bounds,strokeWidth,markerGap){
+    const first=a.pts?.[0]||[a.x1,a.y1],next=a.pts?.[1]||[a.x2,a.y2];
+    const angle=Math.atan2(next[1]-first[1],next[0]-first[0])+Math.PI;
+    const distanceTo=(x,y,list)=>Math.min(...list.map(([p,q])=>pointToSegDist(x,y,...p,...q)));
+    const base=r+markerGap+.16;
+    for(const radius of [base,base+.52,base+1.05,base+1.65,base+2.1])for(const delta of [0,-.48,.48,-.95,.95,-1.45,1.45,-1.9,1.9,-2.3,2.3]){
+      const x=first[0]+Math.cos(angle+delta)*radius,y=first[1]+Math.sin(angle+delta)*radius;
+      if(!bounds(x,y,r+.13))continue;
+      const own=distanceTo(x,y,segs);
+      if(previous.some(s=>distanceTo(x,y,s)<own+.22))continue;
+      if(circleViolatesHard(x,y,r+.13,allPolys,circles,[...previous,segs],strokeWidth/2+.30,.29,markerGap))continue;
+      return{x,y,r,ownDistance:own};
+    }
+    return null;
+  }
   function arrowWidth(scale){return Math.max(.27,Math.min(.42,scale*1.62));}
-  function resolveGlyphAnnotations(glyph, opts, sharedCtx) {
+  function solveGlyphAnnotations(glyph, opts, sharedCtx) {
     const o=opts||{}, ctx=sharedCtx||{neighborPolys:[],placedCircles:[],placedArrowSegs:[]};
     const scale=glyph.scale||.2, strokeWidth=o.strokeWidth??1.04, aw=arrowWidth(scale);
     const clear=Math.max(.82, strokeWidth/2+aw/2+.45),
@@ -447,7 +471,10 @@
     const centroid=glyphCentroid(polys);
     const circles=ctx.placedCircles, arrSegs=ctx.placedArrowSegs;
     const unresolved=[], annotations=[], data=[];
+    const numbered=Boolean(o.showArrows&&o.showMovementNumbers);
+    let sequence=Number(o.movementNumberOffset)||0;
     const startR=Math.max(.56,Math.min(1.14,scale*3.5)), endR=startR*.87, numR=Math.max(1.10,Math.min(1.65,scale*5.6));
+    const movementR=o.movementRadius||Math.max(1.12,Math.min(1.62,scale*5.4));
     const bounds=o.bounds;
     const circleBounds=(x,y,r)=>!bounds || (x-r>=bounds.x && y-r>=bounds.y && x+r<=bounds.x+bounds.w && y+r<=bounds.y+bounds.h);
     const arrowBounds=segs=>!bounds||segs.every(([a,b])=>[a,b].every(p=>circleBounds(p[0],p[1],aw/2)));
@@ -464,6 +491,7 @@
       const motions=pedagogicalMovements(glyph,st,si);
       const item={strokeIndex:si,movementCount:motions.length,movements:motions,closed,arrows:[],arrow:null,startDot:null,endDot:null,closedMarker:null,number:null,movementNumbers:[],penLift:null};
       const dot=total<Math.max(.9,scale*5);
+      if(!dot) for(const m of motions)m.sequenceNumber=++sequence;
       if(closed&&o.showStartDot&&o.showEndDot){
         item.closedMarker={x:start[0],y:start[1],r:startR*1.25,innerR:startR*.47};
         item.startDot={x:start[0],y:start[1],r:startR*.47,combined:true};
@@ -476,10 +504,11 @@
       annotations.push(item);data.push({st,si,poly,start,end,total,dot,motions,item});
     });
     // Place the important directional guides first; order numbers must not displace them.
-    for(const d of data) {
+    for(const d of o.reversePlacement?[...data].reverse():data) {
       if(!o.showArrows||d.dot)continue;
       const others=polys.filter((_,i)=>i!==d.si).concat(ctx.neighborPolys||[]);
-      for(const m of d.motions){
+      for(const m of o.reversePlacement?[...d.motions].reverse():d.motions){
+        const order=m.sequenceNumber;
         const spec=findMovementSpec(glyph,d.st.originalIndex??d.si,m.index);
         const isInterior=o.arrowPlacement==='interior';
         const pref=spec?.side??(glyph.ch==='M'?[-1,-1,-1,-1][m.index]:null);
@@ -490,7 +519,7 @@
         const wing=Math.max(.78,Math.min(1.48,scale*5.6));
         const fracs=[spec?.frac??.5,.35,.65,.25,.75,.16,.84,.12,.88];
         const wins=[[.16,.68],[.23,.77],[.08,.50],[.38,.87],[.12,.42],[.55,.88],[.28,.57]];
-        let best=null,bestScore=Infinity,bestSeg=null;
+        let best=null,bestScore=Infinity,bestSeg=null,bestBadge=null,fallback=null,fallbackScore=Infinity,fallbackSeg=null;
         for(const side of sides)for(const mag of offsetList){
           const off=side*mag;
           const candidates=m.isCurved?wins.map(([a,b])=>buildOffsetSubCurve(m,a,b,off,14)):fracs.flatMap(f=>[1,.72,.48].map(k=>buildStraightArrow(m,f,Math.min(half*k,m.length*Math.min(f,1-f)*.88),off)));
@@ -498,18 +527,36 @@
             if(!cand)continue;
             const span=polyArcLengths(cand.pts).at(-1)||0;
             if(span<Math.min(1.3,m.length*.5))continue;
-            cand.wing=Math.min(wing,Math.max(.65,span*.38));cand.sw=aw;cand.movementIndex=m.index;cand.exterior=!isInterior;
+            cand.wing=Math.min(wing,Math.max(.65,span*.38));cand.sw=aw;cand.movementIndex=m.index;cand.sequenceNumber=order;cand.exterior=!isInterior;
             const outward=dist(cand.cx,cand.cy,...centroid);
             const score=mag*2.8+(pref&&side!==pref?4:0)+ci*.48-outward*.18-Math.min(span,desired)*.75;
             if(score>=bestScore)continue;
             const sg=arrowSegments(cand);
             if(!arrowBounds(sg))continue;
             if(arrowViolatesHard(sg,d.poly,others,circles,arrSegs,{preferExt:!isInterior,minSelfClr:clear,minOtherClr:clear,minDotClr:markerGap,minArrowClr:arrowGap}))continue;
+            // Keep a usable arrow even in very cramped configurations. A
+            // missing badge is reported; it never receives an invented order.
+            if(numbered){
+              // A later arrow may not make an earlier badge ambiguous.
+              if(circles.some(c=>c.kind==='movementNumber'&&sg.some(([p,q])=>pointToSegDist(c.x,c.y,...p,...q)<c.ownDistance+.22)))continue;
+              if(score<fallbackScore){fallback=cand;fallbackSeg=sg;fallbackScore=score;}
+              const badge=badgeForArrow(cand,sg,movementR,allPolys,circles,arrSegs,circleBounds,strokeWidth,markerGap);
+              if(!badge)continue;
+              bestBadge=badge;
+            }
             best=cand;bestSeg=sg;bestScore=score;
           }
         }
-        if(best){d.item.arrows.push(best);d.item.arrow??=best;arrSegs.push(bestSeg);}
-        else unresolved.push({kind:'arrow',glyphCh:glyph.ch,strokeIndex:d.si,movementIndex:m.index});
+        if(!best&&fallback){best=fallback;bestSeg=fallbackSeg;}
+        if(best){
+          d.item.arrows.push(best);d.item.arrow??=best;arrSegs.push(bestSeg);
+          if(numbered){
+            if(bestBadge){
+              d.item.movementNumbers.push({x:bestBadge.x,y:bestBadge.y,r:bestBadge.r,label:String(order),movementIndex:m.index});
+              circles.push({...bestBadge,r:bestBadge.r+.13,kind:'movementNumber',glyph});
+            }else unresolved.push({kind:'movementNumber',glyphCh:glyph.ch,strokeIndex:d.si,movementIndex:m.index});
+          }
+        }else unresolved.push({kind:'arrow',glyphCh:glyph.ch,strokeIndex:d.si,movementIndex:m.index});
       }
     }
     // Numbers are placed by the first arrow or starting point, not by an unrelated segment.
@@ -532,16 +579,14 @@
       return null;
     }
     for(const d of data){
+      d.item.arrows.sort((a,b)=>a.movementIndex-b.movementIndex);
+      d.item.arrow=d.item.arrows[0]||null;
+      d.item.movementNumbers.sort((a,b)=>a.movementIndex-b.movementIndex);
       const t=tangentAt(d.poly,1);
-      if(o.showNumbers&&(glyph.strokes.length>1||o.alwaysShowStrokeNumber)){
+      if(o.showNumbers&&!numbered&&(glyph.strokes.length>1||o.alwaysShowStrokeNumber)){
         const n=placeCircleNear(d.start,numR,t,d.item.arrows[0],'number');
         if(n)d.item.number={...n,label:String((d.st.originalIndex??d.si)+1)};
         else unresolved.push({kind:'number',glyphCh:glyph.ch,strokeIndex:d.si});
-      }
-      if(o.showMovementNumbers)for(const a of d.item.arrows){
-        const n=placeCircleNear([a.x1,a.y1],numR*.75,[a.tx,a.ty],a,'movementNumber');
-        if(n)d.item.movementNumbers.push({...n,label:String(a.movementIndex+1)});
-        else unresolved.push({kind:'movementNumber',glyphCh:glyph.ch,strokeIndex:d.si,movementIndex:a.movementIndex});
       }
       if(o.showPenLift&&d.si<glyph.strokes.length-1){
         const n=placeCircleNear(d.end,.65,tangentAt(d.poly,d.poly.length-1),null,'lift');
@@ -552,14 +597,51 @@
     return {annotations,unresolved,collisionCount:unresolved.length,strokeCount:glyph.strokes.length,penLiftCount:Math.max(0,glyph.strokes.length-1),movementCount:annotations.reduce((s,x)=>s+x.movementCount,0),strokeWidth,arrowWidth:aw,interior:o.arrowPlacement==='interior'};
   }
 
-  function resolveWordAnnotations(text,x0,topY,styleName,fontSizeMm,charSpacing,wordSpacing,Glyphs,optsForGlyph){
+  function resolveGlyphAnnotations(glyph,opts,sharedCtx){
+    const o=opts||{};
+    if(!o.showArrows||!o.showMovementNumbers)return solveGlyphAnnotations(glyph,o,sharedCtx);
+    const ctx=sharedCtx||{neighborPolys:[],placedCircles:[],placedArrowSegs:[]};
+    const fork=()=>({neighborPolys:ctx.neighborPolys||[],placedCircles:[...ctx.placedCircles],placedArrowSegs:[...ctx.placedArrowSegs]});
+    const rank=r=>r.unresolved.filter(u=>u.kind==='arrow').length*3+r.unresolved.length;
+    let best=null,chosen=null;
+    const radius=Math.max(1.02,Math.min(1.24,(glyph.scale||.2)*5.15));
+    for(const trial of [{},{reversePlacement:true},{movementRadius:radius},{movementRadius:radius,reversePlacement:true}]){
+      const forked=fork(),r=solveGlyphAnnotations(glyph,{...o,...trial},forked);
+      if(!best||rank(r)<rank(best)){best=r;chosen=forked;}
+      if(!rank(best))break;
+    }
+    // The direction of writing is fundamental. If all compact numbered
+    // variants leave an arrow out, recover the ordinary arrow solution
+    // and add only badges that unambiguously fit next to their own arrow.
+    if(best.unresolved.some(u=>u.kind==='arrow')){
+      const forked=fork(),r=solveGlyphAnnotations(glyph,{...o,showMovementNumbers:false,showNumbers:false},forked);
+      const ownPolys=glyph.strokes.map(s=>sampleStrokePts(s.segs,32)).concat(ctx.neighborPolys||[]);
+      const allowed=(x,y,rad)=>!o.bounds||(x-rad>=o.bounds.x&&y-rad>=o.bounds.y&&x+rad<=o.bounds.x+o.bounds.w&&y+rad<=o.bounds.y+o.bounds.h);
+      for(const item of r.annotations) for(const a of item.arrows){
+        const own=arrowSegments(a);
+        const others=[...ctx.placedArrowSegs,...r.annotations.flatMap(it=>it.arrows.filter(other=>other!==a).map(arrowSegments))];
+        const badge=badgeForArrow(a,own,radius,ownPolys,forked.placedCircles,others,allowed,r.strokeWidth,r.arrowWidth/2+.35);
+        if(badge){
+          item.movementNumbers.push({x:badge.x,y:badge.y,r:badge.r,label:String(a.sequenceNumber),movementIndex:a.movementIndex});
+          forked.placedCircles.push({...badge,r:badge.r+.13,kind:'movementNumber',glyph});
+        }else r.unresolved.push({kind:'movementNumber',glyphCh:glyph.ch,strokeIndex:item.strokeIndex,movementIndex:a.movementIndex});
+      }
+      if(rank(r)<rank(best)){r.collisionCount=r.unresolved.length;best=r;chosen=forked;}
+    }
+    ctx.placedCircles.push(...chosen.placedCircles.slice(ctx.placedCircles.length));
+    ctx.placedArrowSegs.push(...chosen.placedArrowSegs.slice(ctx.placedArrowSegs.length));
+    return best;
+  }
+  function resolveWordAnnotations(text,x0,topY,styleName,fontSizeMm,charSpacing,wordSpacing,Glyphs,optsForGlyph,acceptCandidate){
     const baseCS=Number(charSpacing)||1;
     const first=Glyphs.layoutWord(text,x0,topY,styleName,fontSizeMm,baseCS,wordSpacing);
     // Resolve scopes exactly once; the same immutable options are reused for every attempt.
     const options=first.glyphs.map((g,i)=>typeof optsForGlyph==='function'?{...optsForGlyph(g,i)}:{...(optsForGlyph||{})});
     const guided=options.some(o=>o.showArrows||o.showNumbers||o.showStartDot||o.showEndDot||o.showPenLift||o.showMovementNumbers);
-    let best=null;
-    for(const cs of guided?[baseCS,baseCS*1.65,baseCS*2.4,baseCS*3.4]:[baseCS]){
+    let best=null,bestFits=false;
+    const spacingAttempts=guided?[baseCS,baseCS*1.65,baseCS*2.4,baseCS*3.4]:[baseCS];
+    if(options.some(o=>o.showMovementNumbers))spacingAttempts.push(baseCS*5,baseCS*7);
+    for(const cs of spacingAttempts){
       const word=cs===baseCS?first:Glyphs.layoutWord(text,x0,topY,styleName,fontSizeMm,cs,wordSpacing);
       if(!guided){
         const gs=word.glyphs.map(g=>({glyph:g,resolved:{annotations:[],unresolved:[],strokeWidth:options[0]?.strokeWidth||1.04}}));
@@ -570,9 +652,12 @@
       const gs=word.glyphs.map((g,i)=>({glyph:g,resolved:resolveGlyphAnnotations(g,options[i],{neighborPolys:polys.flatMap((p,j)=>j===i?[]:p),placedCircles,placedArrowSegs})}));
       const candidate={word,glyphs:gs,charSpacingUsed:cs,unresolvedCount:gs.reduce((a,g)=>a+g.resolved.unresolved.length,0)};
       candidate.validation=validateAnnotationGeometry(candidate);
-      if(!candidate.unresolvedCount&&candidate.validation.ok)return candidate;
+      const fits=!acceptCandidate||acceptCandidate(candidate);
+      if(!candidate.unresolvedCount&&candidate.validation.ok&&fits)return candidate;
       const score=candidate.unresolvedCount+candidate.validation.violations.length;
-      if(!best||score<best.unresolvedCount+best.validation.violations.length)best=candidate;
+      if(!best||(fits&&!bestFits)||(fits===bestFits&&score<best.unresolvedCount+best.validation.violations.length)){
+        best=candidate;bestFits=fits;
+      }
     }
     return best;
   }
@@ -592,7 +677,7 @@
           if (it.endDot && !it.endDot.sharedDuplicate) circles.push({ x: it.endDot.x, y: it.endDot.y, r: it.endDot.r, label: `${glyph.ch}:end` });
         }
         if (it.number) circles.push({ x: it.number.x, y: it.number.y, r: it.number.r, label: `${glyph.ch}:num${it.number.label}` });
-        (it.movementNumbers||[]).forEach(n=>circles.push({x:n.x,y:n.y,r:n.r,label:`${glyph.ch}:movNum${n.label}`}));
+        (it.movementNumbers||[]).forEach(n=>circles.push({x:n.x,y:n.y,r:n.r,label:`${glyph.ch}:movNum${n.label}`,isMovementNumber:true,ownArrow:it.arrows.find(a=>a.movementIndex===n.movementIndex)}));
         if (it.penLift) circles.push({ x: it.penLift.x, y: it.penLift.y, r: it.penLift.r, label: `${glyph.ch}:lift` });
         (it.arrows || []).forEach((a, ai) => {
           arrows.push({ segs: arrowSegments(a), arrow: a, glyph, interior:resolved.interior, label: `${glyph.ch}:arr${ai}` });
@@ -630,6 +715,15 @@
             break;
           }
         }
+      }
+    }
+
+    // A badge must be associated with a single arrow, not hover closer to another.
+    const distanceTo=(c,ss)=>Math.min(...ss.map(([p,q])=>pointToSegDist(c.x,c.y,...p,...q)));
+    for(const c of circles.filter(c=>c.isMovementNumber)){
+      const own=arrows.find(ar=>ar.arrow===c.ownArrow);
+      if(!own||arrows.some(ar=>ar!==own&&distanceTo(c,ar.segs)<distanceTo(c,own.segs)+.12)){
+        violations.push({type:'ambiguous_arrow_number',a:c.label});
       }
     }
 
@@ -716,6 +810,7 @@
     validateGlyphContinuity,
     decomposeMovements,
     pedagogicalMovements,
+    countArrowMovements,
     arrowWidth,
     sampleStrokePts,
     evalSeg,

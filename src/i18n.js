@@ -2,6 +2,9 @@
 (function (root) {
   const I18N = {
     es: {
+      numberArrows: 'Numerar las flechas de las letras (1, 2, 3…)',
+      numberArrowsHint: 'Indica el orden de cada movimiento, sin implicar que haya que levantar el lápiz.',
+      strokeOrder: 'Números de trazos',
       quickName: 'Nombre',
       quickWord: 'Palabra',
       quickSentence: 'Oraciones',
@@ -331,6 +334,9 @@
     },
 
     en: {
+      numberArrows: 'Number letter arrows (1, 2, 3…)',
+      numberArrowsHint: 'Shows the order of each movement, without implying that the pencil must lift.',
+      strokeOrder: 'Stroke numbers',
       quickName: 'Name',
       quickWord: 'Word',
       quickSentence: 'Sentences',

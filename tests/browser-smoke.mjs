@@ -35,6 +35,35 @@ try{
     await stage.locator('.sheet-card svg').first().waitFor();
   };
   assert(await page.locator('#panel-main').isVisible());
+  // The dropdown must inherit the real palette, not a dark fallback.
+  await page.click('#btn-theme');await page.click('#btn-top-download');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  const contrast=await page.locator('#download-dropdown').evaluate(menu=>{
+    const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
+    const luminance=a=>a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+    const fgbg=el=>{
+      let ancestor=el,bg;
+      while(ancestor){
+        const cs=getComputedStyle(ancestor);
+        if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent'){bg=cs.backgroundColor;break;}
+        ancestor=ancestor.parentElement;
+      }
+      const a=luminance(rgb(getComputedStyle(el).color)),b=luminance(rgb(bg));
+      return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    };
+    return [...menu.querySelectorAll('strong,.dl-item span,.dl-sublabel,#sel-top-dpi,.dl-all,.dl-go,.dl-others span,.dl-mini')].map(fgbg);
+  });
+  assert(contrast.every(r=>r>=4.5),JSON.stringify(contrast));
+  await page.keyboard.press('Escape');await page.click('#btn-theme');
+  await update(()=>page.fill('#inp-text','R'));
+  await update(()=>page.locator('#chk-number-arrows').check());
+  assert.equal(await stage.locator('.arrow-number').count(),4);
+  await update(()=>page.locator('#sel-help-quick').selectOption('none'));
+  assert.equal(await stage.locator('.arrow-number').count(),0);
+  assert(await page.locator('#chk-number-arrows').isDisabled());
+  await update(()=>page.locator('#sel-help-quick').selectOption('progressive'));
+  assert.equal(await stage.locator('.arrow-number').count(),4);
+  await update(()=>page.locator('#chk-number-arrows').uncheck());
   await page.click('#tab-customize');
   assert(await page.locator('#panel-customize').isVisible());
   assert(!(await page.locator('#panel-main').isVisible()));

@@ -135,8 +135,9 @@
     const show=(key)=>Ann.shouldShowGuideItem(guides[key],glyph,seen[key],ctx);
     // The first appearance in a banner and the first appearance in a row are separate contexts.
     const dot=Math.max(.2,Number(state.dotSize)||.52);
-    return {arrowPlacement:state.arrowPlacement||'exterior',showArrows:show('arrows'),showNumbers:show('numbers'),
-      showStartDot:show('startDot'),showEndDot:show('endDot'),showPenLift:show('penLift'),showMovementNumbers:Boolean(state.showMovementNumbers),
+    const arrows=show('arrows');
+    return {arrowPlacement:state.arrowPlacement||'exterior',showArrows:arrows,showNumbers:show('numbers'),
+      showStartDot:show('startDot'),showEndDot:show('endDot'),showPenLift:show('penLift'),showMovementNumbers:arrows&&Boolean(state.showMovementNumbers),
       strokeWidth:mode==='solid'?dot*1.85:mode==='outline'?dot*2.9:mode==='dots'?dot*2:dot*1.75};
   }
   function seenSets(){return Object.fromEntries(['arrows','numbers','startDot','endDot','penLift'].map(k=>[k,new Set()]));}
@@ -223,7 +224,7 @@
         const all=whole.glyphs[0];
         const glyph=e.stage===null?all:{...all,strokes:[{...all.strokes[e.stage],originalIndex:e.stage}]};
         const o={...e.opts,strokeWidth:.68,bounds:{x:box.x+1,y:box.y+5,w:box.w-2,h:box.h-6}};
-        if(e.stage!==null){o.showNumbers=false;o.showPenLift=false;o.alwaysShowStrokeNumber=false;}
+        if(e.stage!==null){o.showNumbers=false;o.showPenLift=false;o.alwaysShowStrokeNumber=false;o.movementNumberOffset=Ann.countArrowMovements(all,e.stage);}
         const previous=e.stage===null?[]:all.strokes.slice(0,e.stage);
         const resolved=Ann.resolveGlyphAnnotations(glyph,o,{neighborPolys:previous.map(st=>Ann.sampleStrokePts(st.segs,32)),placedCircles:[],placedArrowSegs:[]});
         const check={word:{glyphs:[glyph],connectors:[],width:glyph.width},glyphs:[{glyph,resolved}]};
@@ -265,13 +266,15 @@
           if(charCache.size<256)charCache.set(item.text,chars);
         }
         const opts=chars.map(({ch,wordIdx})=>guideOpts(state,ch,{...context,wordIdx},seen,Ann,item.mode));
-        const key=JSON.stringify([state.style,fontSizeMm,state.charSpacing,state.wordSpacing,item.text,item.mode,opts]);
+        const maxGuideWidth=opts.some(o=>o.showMovementNumbers)?Math.max(1,row.w-2):null;
+        const key=JSON.stringify([state.style,fontSizeMm,state.charSpacing,state.wordSpacing,item.text,item.mode,opts,maxGuideWidth]);
         let rw;
         let bounding;
         if(typeof structuredClone==='function'&&wordCache.has(key)){
           const cached=wordCache.get(key);wordCache.delete(key);wordCache.set(key,cached);rw=structuredClone(cached.rw);bounding=cached.bounds;
         }else{
-          rw=Ann.resolveWordAnnotations(item.text,0,0,state.style,fontSizeMm,state.charSpacing,state.wordSpacing,Glyphs,(_g,i)=>opts[i]);
+          rw=Ann.resolveWordAnnotations(item.text,0,0,state.style,fontSizeMm,state.charSpacing,state.wordSpacing,Glyphs,(_g,i)=>opts[i],
+            maxGuideWidth===null?null:candidate=>boundsOf(candidate,Ann).w<=maxGuideWidth);
           bounding=boundsOf(rw,Ann);
           if(typeof structuredClone==='function'){if(wordCache.size>=96)wordCache.delete(wordCache.keys().next().value);wordCache.set(key,{rw:structuredClone(rw),bounds:bounding});}
         }

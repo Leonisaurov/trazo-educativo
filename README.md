@@ -1,4 +1,4 @@
-# Trazo v17.1 — Hojas de escritura y preescritura
+# Trazo v17.2 — Hojas de escritura y preescritura
 
 PWA estática, sin compilación ni dependencias en tiempo de ejecución. La edición y los datos se manejan localmente.
 
@@ -12,6 +12,14 @@ python3 -m http.server 8000
 
 Ve a http://localhost:8000. El navegador decide cuándo es posible mostrar la solicitud nativa de instalación. En Safari móvil, usa Compartir → Añadir a pantalla de inicio.
 
+
+## v17.2 — Contraste, flechas numeradas e ilustraciones
+
+- El menú de descarga usa los colores del tema activo incluso en selectores y botones; se mejoró el contraste de textos secundarios y botones principales. Las hojas de impresión permanecen blancas.
+- En Principal, «Numerar las flechas de las letras» activa una secuencia por letra, respetando dónde se muestran las flechas. El número identifica movimientos, no levantamientos: R tiene tres trazos y cuatro movimientos; M tiene cuatro movimientos en un trazo. Los números continúan entre recuadros de una letra sin repetirse y se reinician en la siguiente letra.
+- El motor reserva los números junto a su propia flecha y valida su asociación y separación. Si la letra o el espacio son demasiado pequeños, avisa en lugar de colocar una indicación ambigua. Se conserva la posibilidad de mostrar números de trazos sin la numeración de movimientos.
+- Tiranosaurio, pez, pulpo de ocho brazos, libro abierto con cubierta y lomo, y erizo redibujados en vectores, en color y para colorear.
+- Prueba `tests/test-numbered-arrows.mjs`: 816 combinaciones de glifo/estilo en modelos ampliados, orden, alcance y contraste de paletas. Caché PWA 17.2.0.
 
 ## v17.1 — Uso en casa y en el aula
 
