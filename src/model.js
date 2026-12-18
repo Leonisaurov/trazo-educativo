@@ -318,6 +318,36 @@
     return next;
   }
 
+  // A template is an intentional exercise preset, not a partial mutation of a
+  // previous exercise. Keep paper/print preferences, but make controls agree
+  // with the actual rows and use a sensible guide mode for the content.
+  function applyTemplate(state, template, lang) {
+    const isEn = lang === 'en';
+    let next = setPracticeGoal(state, template.practiceGoal || 'trace');
+    next = {...next,
+      text: isEn ? template.textEn : template.textEs,
+      title: isEn ? template.titleEn : template.titleEs,
+      pattern: template.pattern || next.pattern,
+      style: template.style || 'molde',
+      customFontFamily: '', customFontName: '', customFontData: '',
+      decorTheme: template.decorTheme || state.decorTheme,
+      includePrewriting: Boolean(template.includePrewriting),
+      rowOverrides: {removed: [], extraBlanks: 0},
+      writingRows: 0, fillPage: true
+    };
+    if(template.includePrewriting) next.prewritingCounts = null;
+    if(template.prewritingType) next.prewritingType = template.prewritingType;
+    if(template.prewritingRows) next.prewritingRows = template.prewritingRows;
+    if(template.level) next = applyLevelPreset(next, template.level);
+    if(template.helpPreset) next = applyHelpPreset(next, template.helpPreset);
+    if(template.fontSizeMm) next.fontSizeMm=template.fontSizeMm;
+    if(template.rowGapMm) next.rowGapMm=template.rowGapMm;
+    next.instructions=next.helpPreset==='none'
+      ? (next.practiceGoal==='trace-and-write'?(isEn?'Trace the letters, then write without help.':'Repasa las letras y después escribe sin ayuda.'):(isEn?'Trace the dotted letters.':'Repasa las letras punteadas.'))
+      : (isEn?'Follow the arrows and trace each stroke carefully.':'Sigue las flechas y repasa cada letra con cuidado.');
+    return next;
+  }
+
   function getPageDimensions(state) {
     let w, h;
     if (state.paperSize === 'CUSTOM') {
@@ -344,6 +374,7 @@
     syncLegacyGuideFlags,
     applyHelpPreset,
     applyLevelPreset,
+    applyTemplate,
     getPageDimensions
   };
   root.Trazo = root.Trazo || {};

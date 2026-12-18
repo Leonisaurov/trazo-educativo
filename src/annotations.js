@@ -334,7 +334,7 @@
     if (scope === 'bannerOnly') return false;
     if (scope === 'all' || scope === 'allRows') return true;
     if (scope === 'firstRow') return ctx.rowPracticeIdx === 0;
-    if (scope === 'firstWord') return ctx.rowPracticeIdx === 0 && ctx.itemIdx === 0;
+    if (scope === 'firstWord') return ctx.rowPracticeIdx === 0 && ctx.itemIdx === 0 && (ctx.wordIdx === undefined || ctx.wordIdx === 0);
     if (scope === 'firstChar') {
       if (seenMap.has(ch)) return false;
       seenMap.add(ch);

@@ -32,6 +32,7 @@
     const rawLines = text.normalize('NFC').replace(/\r\n/g, '\n').split('\n');
     const out = [];
     for (const raw of rawLines) {
+      const lineStart=out.length;
       const trimmed = raw.trim();
       if (!trimmed) { out.push(''); continue; }
       const words = trimmed.split(/\s+/).flatMap(w=>{
@@ -48,6 +49,20 @@
         else { out.push(line); line = w; }
       }
       if (line) out.push(line);
+      // Balance standalone letter/number sequences across the required number
+      // of lines when groups of similar size fit. This avoids isolated final
+      // symbols without shrinking the agreed writing size.
+      const groups=out.length-lineStart;
+      if(words.length>3&&groups>1&&words.every(w=>Array.from(w).length===1)){
+        const balanced=[],base=Math.floor(words.length/groups),extra=words.length%groups;
+        let cursor=0;
+        for(let i=0;i<groups;i++){
+          const n=base+(i<extra?1:0);
+          balanced.push(words.slice(cursor,cursor+n).join(' '));cursor+=n;
+        }
+        if(balanced.every(ln=>ln&&Glyphs.measureText(ln,style,fontSizeMm,cs,ws)<=maxW))
+          out.splice(lineStart,groups,...balanced);
+      }
     }
     return out;
   }
@@ -243,8 +258,13 @@
       const candidates=row.items.map((item,i)=>{
         const context={inBanner:false,rowPracticeIdx:row.rowPracticeIdx,itemIdx:i};
         let chars=charCache.get(item.text);
-        if(!chars){chars=Glyphs.layoutWord(item.text,0,0,state.style,fontSizeMm,state.charSpacing,state.wordSpacing).glyphs.map(g=>g.ch);if(charCache.size<256)charCache.set(item.text,chars);}
-        const opts=chars.map(ch=>guideOpts(state,ch,context,seen,Ann,item.mode));
+        if(!chars){
+          const word=Glyphs.layoutWord(item.text,0,0,state.style,fontSizeMm,state.charSpacing,state.wordSpacing);
+          const firstSpace=word.text.indexOf(' ');
+          chars=word.glyphs.map(g=>({ch:g.ch,wordIdx:firstSpace>=0&&g.sourceIndex>firstSpace?1:0}));
+          if(charCache.size<256)charCache.set(item.text,chars);
+        }
+        const opts=chars.map(({ch,wordIdx})=>guideOpts(state,ch,{...context,wordIdx},seen,Ann,item.mode));
         const key=JSON.stringify([state.style,fontSizeMm,state.charSpacing,state.wordSpacing,item.text,item.mode,opts]);
         let rw;
         let bounding;
@@ -283,9 +303,11 @@
     const { Glyphs, Model, Prewriting, Annotations } = getDeps();
     const { widthMm, heightMm } = Model.getPageDimensions(state);
     const wideDecor=(state.decorLayout==='wide'||state.decorWide)&&state.decorTheme!=='none'&&state.printMode!=='minimal'&&Number(state.decorIntensity)>0;
+    const coloringDecor=state.decorLayout==='coloring'&&state.decorTheme!=='none'&&state.printMode!=='minimal'&&Number(state.decorIntensity)>0;
     const minMargin=wideDecor?18:4;
-    const mt = Math.max(minMargin, Number(state.marginTop) || 12);
-    const mb = Math.max(minMargin, Number(state.marginBottom) || 12);
+    const artMargin=Math.min(34,Math.max(12,heightMm*.15));
+    const mt = Math.max(coloringDecor?artMargin:minMargin, Number(state.marginTop) || 12);
+    const mb = Math.max(coloringDecor?artMargin:minMargin, Number(state.marginBottom) || 12);
     const ml = Math.max(minMargin, Number(state.marginLeft) || 12);
     const mr = Math.max(minMargin, Number(state.marginRight) || 12);
 
@@ -362,18 +384,22 @@
 
     if (trimmed) {
       if (pattern === 'decomposition') {
-        const primary = trimmed.split(/\s+/)[0];
+        const primary = trimmed.replace(/\s+/g,' ');
         const letters = Array.from(primary).filter((c) => c !== ' ');
-        rows.push({ kind: 'text', items: [{ text: primary, relX: 0, mode: 'solid', opacity: 0.92 }], isModelRow: true });
+        const primaryLines=wrapTextToLines(primary,usableW,state.style,fontSizeMm,cs,ws,Glyphs);
+        for(const line of primaryLines)rows.push({ kind: 'text', items: [{ text: line, relX: 0, mode: 'solid', opacity: 0.92 }], isModelRow: true });
         for (const ch of letters) {
           rows.push({ kind: 'text', items: repeatAcross(ch, baseMode, state.traceOpacity) });
         }
-        const syls = Glyphs.splitSyllables(primary);
-        if (syls.length > 1) {
-          rows.push({ kind: 'text', items: repeatAcross(syls.join('  '), baseMode, state.traceOpacity) });
+        const syls = primary.split(' ').flatMap(word=>Glyphs.splitSyllables(word));
+        if(syls.length>1){
+          const syllableLines=wrapTextToLines(syls.join('  '),usableW,state.style,fontSizeMm,cs,ws,Glyphs);
+          for(const line of syllableLines)rows.push({kind:'text',items:repeatAcross(line,baseMode,state.traceOpacity)});
         }
-        rows.push({ kind: 'text', items: repeatAcross(primary, baseMode, state.traceOpacity) });
-        rows.push({ kind: 'text', items: repeatAcross(primary, baseMode, Math.max(0.28, state.traceOpacity * 0.48)) });
+        for(const line of primaryLines){
+          rows.push({ kind: 'text', items: repeatAcross(line, baseMode, state.traceOpacity) });
+          rows.push({ kind: 'text', items: repeatAcross(line, baseMode, Math.max(0.28, state.traceOpacity * 0.48)) });
+        }
         rows.push({ kind: 'blank' });
       } else if (pattern === 'chars') {
         const chars = Array.from(trimmed.replace(/\s+/g, ''));
@@ -412,18 +438,25 @@
         const lines = wrapTextToLines(trimmed, usableW, state.style, fontSizeMm, cs, ws, Glyphs);
         const basePhrase = lines.join(' ');
         const fitShort = lines.length === 1 && Glyphs.measureText(basePhrase, state.style, fontSizeMm, cs, ws) < usableW * 0.45;
+        const available=firstPageRowsCap-rows.length;
         if (fitShort) {
+          // Preserve all three teaching phases even when a larger decoration
+          // or a model banner leaves fewer rows on the first page.
+          const compact=autoFill&&targetPages===1&&available>=3&&available<6;
           rows.push({ kind: 'text', items: [{text:basePhrase,relX:0,mode:'solid',opacity:0.92}], isModelRow: true });
           rows.push({ kind: 'text', items: repeatAcross(basePhrase, baseMode, state.traceOpacity) });
-          rows.push({ kind: 'text', items: repeatAcross(basePhrase, baseMode, Math.max(0.28, state.traceOpacity * 0.55)) });
-          rows.push({ kind: 'text', items: [{text:basePhrase,relX:0,mode:'solid',opacity:0.92}], isModelRow: true });
+          if(!compact||available>=4)rows.push({ kind: 'text', items: repeatAcross(basePhrase, baseMode, Math.max(0.28, state.traceOpacity * 0.55)) });
+          if(!compact||available>=5)rows.push({ kind: 'text', items: [{text:basePhrase,relX:0,mode:'solid',opacity:0.92}], isModelRow: true });
           rows.push({ kind: 'blank' });
-          rows.push({ kind: 'blank' });
+          if(!compact)rows.push({ kind: 'blank' });
         } else {
+          // An alphabet or several sentences should use a compact
+          // observe/trace/write sequence, not waste a second page on fading.
+          const compact=autoFill&&lines.length>1&&lines.length*4>available;
           lines.forEach((line) => {
             rows.push({ kind: 'text', items: [{ text: line, relX: 0, mode: 'solid', opacity: 0.92 }], isModelRow: true });
             rows.push({ kind: 'text', items: [{ text: line, relX: 0, mode: baseMode, opacity: state.traceOpacity }] });
-            rows.push({ kind: 'text', items: [{ text: line, relX: 0, mode: baseMode, opacity: Math.max(0.28, state.traceOpacity * 0.48) }] });
+            if(!compact)rows.push({ kind: 'text', items: [{ text: line, relX: 0, mode: baseMode, opacity: Math.max(0.28, state.traceOpacity * 0.48) }] });
             rows.push({ kind: 'blank' });
           });
         }
@@ -503,9 +536,17 @@
     // Explicit blank rows also participate in the capacity calculation.
     const extraBlanks = Math.max(0, Math.floor(Number(state.rowOverrides?.extraBlanks)||0));
     for(let i=0;i<extraBlanks;i++)rows.push({kind:'blank'});
+    // Requested independent practice uses free capacity or extra pages. Never
+    // replace a required exercise (in particular the last letters of a list).
+    const ratio=Math.max(0,Math.min(80,Number(state.independentRatio)||0))/100;
+    if(!exactRows&&ratio>0){
+      const textCount=rows.filter(r=>r.kind==='text').length;
+      const blanks=rows.filter(r=>r.kind==='blank').length;
+      const needed=Math.max(0,Math.ceil(textCount*ratio/(1-ratio))-blanks);
+      for(let i=0;i<needed;i++)rows.push({kind:'blank'});
+    }
     if(autoFill){
       let capacity=0,pNum=1;
-      // Respect the requested minimum and real first/continuation-page capacity.
       for(;;pNum++){
         const finalCap=pageMetrics(pNum,Boolean(drawBoxH&&!extraPagesDef.length)).cap;
         if(pNum>=targetPages && capacity+finalCap>=rows.length){
@@ -515,19 +556,13 @@
         capacity+=pageMetrics(pNum).cap;
       }
       const blankFill=['autonomy','independent'].includes(pattern)||!repeatSeeds.length;
+      const writingCapacity=Math.max(0,capacity-rows.filter(r=>r.kind==='prewriting').length);
+      const reserved=Math.max(0,Math.ceil(writingCapacity*ratio)-rows.filter(r=>r.kind==='blank').length);
       let seed=0;
       while(rows.length<capacity){
-        rows.push(blankFill?{kind:'blank'}:copyRow(repeatSeeds[seed++%repeatSeeds.length]));
+        const remaining=capacity-rows.length;
+        rows.push(blankFill||remaining<=reserved?{kind:'blank'}:copyRow(repeatSeeds[seed++%repeatSeeds.length]));
       }
-    }
-    // Automatic/free practice mode may convert writing rows into blank guides;
-    // never remove prewriting exercises or exact text rows.
-    const indepRatio=Math.max(0,Math.min(100,Number(state.independentRatio)||0));
-    if(!exactRows&&indepRatio>0&&rows.length>=2){
-      const writing=rows.map((r,i)=>({r,i})).filter(({r})=>r.kind!=='prewriting');
-      const keepStart=writing[0]?.r.isModelRow?2:1;
-      const numBlank=Math.min(Math.max(0,writing.length-keepStart),Math.max(1,Math.round(((writing.length-keepStart)*indepRatio)/100)));
-      for(let i=0;i<numBlank;i++)rows[writing[writing.length-1-i].i]={kind:'blank'};
     }
 
     // Filtrar filas eliminadas manualmente

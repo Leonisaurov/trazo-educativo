@@ -62,7 +62,7 @@
     });
   }
 
-  async function exportPdf(doc, state) {
+  async function generatePdfBytes(doc, state) {
     let bytes;
     if(state.customFontFamily){
       const imgs=[];
@@ -80,7 +80,62 @@
       catch(_){doc.prepareAll?.();bytes=root.Trazo.PdfWriter.generatePdf(doc,state);}
       finally{client?.dispose();}
     }
+    return bytes;
+  }
+
+  async function exportPdf(doc, state) {
+    const bytes=await generatePdfBytes(doc,state);
     downloadBlob(new Blob([bytes], { type: 'application/pdf' }), `${safeFilename(state.title)}.pdf`);
+  }
+
+  function parseStudentNames(raw) {
+    const names=String(raw||'').split(/\r?\n/).map(n=>n.normalize('NFC').trim().replace(/\s+/g,' ')).filter(Boolean);
+    if(names.length<1||names.length>50) throw new Error('batchCountError');
+    if(names.some(n=>Array.from(n).length>80))throw new Error('batchLengthError');
+    return names;
+  }
+
+  function studentState(base,name) {
+    const copy=JSON.parse(JSON.stringify(base));
+    const goal=copy.practiceGoal;
+    const pattern=goal==='copy'?'independent':goal==='trace'?'horizontal':goal==='direction'?'imitation':'autonomy';
+    return {...copy,text:name,studentName:name,title:copy.lang==='en'?'Learning to write my name':'Aprendo a escribir mi nombre',
+      pattern,projectId:null,extraPages:[],pageOverrides:{},rowOverrides:{removed:[],extraBlanks:0},maxPages:0};
+  }
+
+  async function buildStudentZip(base,names,onProgress=()=>{},cancelled=()=>false) {
+    names=parseStudentNames(names.join('\n'));
+    const entries=[],warnings=[];
+    let totalBytes=0;
+    const T=root.Trazo;
+    const supported=new Set(T.Glyphs.supportedChars());
+    if(!base.customFontFamily&&names.some(name=>Array.from(name).some(c=>c!==' '&&!supported.has(c)&&!supported.has(c.toUpperCase()))))
+      throw new Error('batchUnsupportedError');
+    for(let i=0;i<names.length;i++){
+      if(cancelled())throw new Error('batchCancelled');
+      onProgress(i,names.length);
+      // Keep the browser responsive and permit cancellation between worksheets.
+      await new Promise(resolve=>setTimeout(resolve,0));
+      const name=names[i],state=studentState(base,name);
+      const doc=T.Layout.buildDocument(state,{lazy:true});
+      if(doc.guideWarnings.some(w=>w.kind==='exactCoverage'||w.kind==='unsupported'))throw new Error('batchCoverageError');
+      // Prepare one worksheet at a time; inspect the real geometry before PDF generation.
+      doc.prepareAll?.();
+      if(doc.guideWarnings.length)warnings.push(i+1);
+      const data=state.customFontFamily?await generatePdfBytes(doc,state):T.PdfWriter.generatePdf(doc,state);
+      totalBytes+=data.byteLength;
+      if(totalBytes>80*1024*1024)throw new Error('batchSizeError');
+      entries.push({name:`${String(i+1).padStart(2,'0')}-${safeFilename(name).slice(0,100)}.pdf`,data});
+    }
+    if(cancelled())throw new Error('batchCancelled');
+    onProgress(names.length,names.length);
+    return {bytes:T.ZipWriter.createZip(entries),count:names.length,warnings};
+  }
+
+  async function exportStudentZip(base,names,onProgress,cancelled) {
+    const result=await buildStudentZip(base,names,onProgress,cancelled);
+    downloadBlob(new Blob([result.bytes],{type:'application/zip'}),base.lang==='en'?'student-worksheets.zip':'hojas-por-alumno.zip');
+    return result;
   }
 
   async function exportSvg(doc, state, pageIndex) {
@@ -138,5 +193,5 @@
   }
 
   root.Trazo = root.Trazo || {};
-  root.Trazo.Exporters = { downloadBlob, safeFilename, svgToRasterBlob, exportPdf, exportSvg, exportRaster, exportDocx, exportProjectJson };
+  root.Trazo.Exporters = { downloadBlob, safeFilename, svgToRasterBlob, exportPdf, exportSvg, exportRaster, exportDocx, exportProjectJson, parseStudentNames, studentState, buildStudentZip, exportStudentZip };
 })(typeof window !== 'undefined' ? window : globalThis);
