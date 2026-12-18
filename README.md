@@ -1,4 +1,4 @@
-# Trazo v17 — Hojas de escritura y preescritura
+# Trazo v17.1 — Hojas de escritura y preescritura
 
 PWA estática, sin compilación ni dependencias en tiempo de ejecución. La edición y los datos se manejan localmente.
 
@@ -12,6 +12,14 @@ python3 -m http.server 8000
 
 Ve a http://localhost:8000. El navegador decide cuándo es posible mostrar la solicitud nativa de instalación. En Safari móvil, usa Compartir → Añadir a pantalla de inicio.
 
+
+## v17.1 — Uso en casa y en el aula
+
+- La acción principal descarga directamente el PDF. Imprimir y Otros formatos quedan como acciones secundarias; los formatos anteriores se conservan.
+- Vocales tiene un acceso directo; al elegir Nombre o Palabra, se selecciona el texto de ejemplo para escribir sobre él inmediatamente.
+- «Nueva hoja», dentro de Proyectos, permite empezar de cero tras confirmar, sin borrar los proyectos guardados ni las preferencias de idioma y tema.
+- Etiquetas de generación por nombres aptas para familias y grupos. Aviso claro del guardado local de la hoja.
+- Caché PWA 17.1.0.
 
 ## v17 — Revisión de experiencia docente
 

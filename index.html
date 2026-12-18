@@ -150,15 +150,16 @@
               <div class="field"><button type="button" class="btn btn-sm" id="btn-demonstrate">Ver cómo se escribe</button></div>
               <details><summary>Practicar familias de letras</summary><div class="chip-list" id="letter-families"></div></details>
               <div class="chip-list" id="quick-access-chips">
-                <button type="button" class="chip" data-quick="name">Nombre</button>
-                <button type="button" class="chip" data-quick="word">Palabra</button>
-                <button type="button" class="chip" data-quick="sentence">Oración</button>
-                <button type="button" class="chip" data-quick="abc">Abecedario</button>
-                <button type="button" class="chip" data-quick="numbers">Números</button>
-                <button type="button" class="chip" data-quick="syllables">Sílabas</button>
-                <button type="button" class="chip" id="btn-more-templates">Más plantillas…</button>
+                <button type="button" class="chip" data-quick="name" data-i18n="quickName">Nombre</button>
+                <button type="button" class="chip" data-quick="word" data-i18n="quickWord">Palabra</button>
+                <button type="button" class="chip" data-quick="sentence" data-i18n="quickSentence">Oración</button>
+                <button type="button" class="chip" data-quick="vowels" data-i18n="quickVowels">Vocales</button>
+                <button type="button" class="chip" data-quick="abc" data-i18n="quickAlphabet">Abecedario</button>
+                <button type="button" class="chip" data-quick="numbers" data-i18n="quickNumbers">Números</button>
+                <button type="button" class="chip" data-quick="syllables" data-i18n="quickSyllables">Sílabas</button>
+                <button type="button" class="chip" id="btn-more-templates" data-i18n="quickMore">Más plantillas…</button>
               </div>
-              <button type="button" class="btn btn-sm" id="btn-batch" data-i18n="batchOpen">Crear hojas para varios alumnos</button>
+              <button type="button" class="btn btn-sm" id="btn-batch" data-i18n="batchOpen">Varias hojas con nombres</button>
             </section>
 
             <!-- Paso 2 -->
@@ -339,10 +340,10 @@
                 <span class="step-title">Tu hoja está lista</span>
               </div>
               <div class="step-cta-group">
-                <button id="btn-step-pdf" type="button" class="btn btn-primary">Descargar</button>
+                <button id="btn-step-pdf" type="button" class="btn btn-primary" data-i18n="quickPdf">Descargar PDF</button>
                 <div class="step-cta-row">
-                  <button id="btn-step-print" type="button" class="btn">Imprimir</button>
-
+                  <button id="btn-step-print" type="button" class="btn" data-i18n="print">Imprimir</button>
+                  <button id="btn-step-more" type="button" class="btn" data-i18n="quickFormats">Otros formatos</button>
                 </div>
               </div>
             </section>
@@ -649,7 +650,7 @@
             </section>
           </div>
 
-          <div class="privacy-badge">100% privado · Sin servidores · Funciona sin conexión</div>
+          <div class="privacy-badge" data-i18n="privacyNote">Tu hoja se guarda en este dispositivo. No necesitas una cuenta.</div>
         </div>
       </aside>
 
@@ -749,7 +750,8 @@
       </div>
       <div class="modal-body">
         <div id="projects-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div style="display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <button id="btn-new-sheet" type="button" class="btn btn-sm" data-i18n="newSheet">Nueva hoja</button>
           <button id="btn-clear-all" type="button" class="btn btn-sm btn-coral">Borrar datos locales</button>
         </div>
       </div>
@@ -806,8 +808,8 @@
     <p id="demo-status" role="status"></p><div class="chip-list"><button type="button" class="btn" id="demo-play">Reproducir</button><button type="button" class="btn" id="demo-next">Siguiente trazo</button><button type="button" class="btn" id="demo-close">Cerrar</button></div>
   </dialog>
   <dialog id="batch-dialog" class="batch-dialog" aria-labelledby="batch-title">
-    <h2 id="batch-title" data-i18n="batchTitle">Hojas por alumno</h2>
-    <p data-i18n="batchDescription">Escribe un nombre por línea (hasta 50). Usaremos el método, letra y diseño actuales. Cada alumno recibirá un PDF con su nombre dentro de un ZIP; los nombres no se guardan ni se envían.</p>
+    <h2 id="batch-title" data-i18n="batchTitle">Hojas personalizadas por nombre</h2>
+    <p data-i18n="batchDescription">Escribe un nombre por línea (hasta 50). Crearemos un PDF para cada nombre con el método, letra y diseño actuales, en un ZIP. La lista no se guarda ni se envía.</p>
     <label for="batch-names" data-i18n="batchNames">Lista de nombres</label>
     <textarea id="batch-names" rows="7" maxlength="6000" placeholder="Ana&#10;Luis&#10;María"></textarea>
     <progress id="batch-progress" value="0" max="1" hidden></progress>

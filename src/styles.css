@@ -917,8 +917,9 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 }
 .dl-mini:hover { background: var(--border, #e0eae5); }
 
-/* Trazo v5: direct, single destination for the secondary print action. */
-.step-cta-row { grid-template-columns: 1fr; }
+/* Secondary worksheet actions share one row; the PDF has its own primary button. */
+.step-cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.step-cta-row .btn { white-space: normal; min-height: 44px; }
 #guide-warning { line-height: 1.4; }
 
 /* v9: responsive controls with reserved space for the brand and safe areas. */

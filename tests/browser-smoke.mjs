@@ -50,6 +50,31 @@ try{
     assert.equal(await page.locator('[data-goal=trace-and-write]').getAttribute('aria-checked'),'true');
     assert.equal(await page.locator('#page-info').innerText(),'Página 1 de 1');
   }
+  assert.equal(await page.locator('#inp-text').evaluate(el=>el.selectionEnd-el.selectionStart),5,'Name sample is selected');
+  await update(()=>page.click('[data-quick=vowels]'));
+  assert.match(await page.locator('#inp-text').inputValue(),/A E I O U/);
+  await update(()=>page.click('[data-quick=name]'));
+  const pdfPending=page.waitForEvent('download');
+  await page.click('#btn-step-pdf');
+  assert.match((await pdfPending).suggestedFilename(),/\.pdf$/i);
+  assert(!(await page.locator('#modal-export').isVisible()));
+  await page.click('#btn-step-more');
+  assert(await page.locator('#modal-export').isVisible());
+  await page.locator('[data-close=modal-export]').click();
+  await update(()=>page.fill('#inp-text','Ana'));
+  await page.click('#btn-save');
+  await page.click('#btn-projects');
+  // A new worksheet never deletes previously saved projects.
+  await page.locator('#projects-list [data-open]').first().waitFor();
+  page.once('dialog',d=>d.dismiss());
+  await page.click('#btn-new-sheet');
+  assert.equal(await page.locator('#inp-text').inputValue(),'Ana');
+  page.once('dialog',d=>d.accept());
+  await update(()=>page.click('#btn-new-sheet'));
+  assert.equal(await page.locator('#inp-text').inputValue(),'María');
+  await page.click('#btn-projects');
+  await page.locator('#projects-list [data-open]').first().waitFor();
+  await page.locator('[data-close=modal-projects]').click();
   await update(()=>page.click('[data-pm=coloring]'));
   assert.equal(await page.locator('#sel-decor-layout').inputValue(),'coloring');
   await page.click('#btn-batch');await page.fill('#batch-names','Ana\nMaría López');

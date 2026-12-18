@@ -240,10 +240,38 @@
     if (kind === 'name') applyTemplate('name');
     else if (kind === 'word') { state = Model.applyTemplate(state,{textEs:'sol',textEn:'sun',titleEs:'Practico una palabra',titleEn:'My first word',style:'molde',pattern:'autonomy',level:'principiante',practiceGoal:'trace-and-write',helpPreset:'progressive'},uiLang); currentPage=0; syncInputsFromState(); renderStyleCards(); regenerate(); }
     else if (kind === 'sentence') applyTemplate('sentences');
+    else if (kind === 'vowels') applyTemplate('vowels');
     else if (kind === 'abc') applyTemplate('abc-upper');
     else if (kind === 'numbers') applyTemplate('digits');
     else if (kind === 'syllables') applyTemplate('syllables');
     else if (kind === 'prewriting') applyTemplate('prewriting');
+    // Name/word are starting examples, not a separate form. Select the sample
+    // so typing immediately replaces it, using the same input on phone and PC.
+    if (kind === 'name' || kind === 'word') {
+      const input = $('inp-text');
+      input?.focus();
+      input?.select();
+    }
+  }
+
+  function newWorksheet() {
+    if (!window.confirm(tr('newSheetConfirm'))) return;
+    state = Model.createDefaultState(uiLang);
+    currentPage = 0;
+    jumpToLast = false;
+    viewMode = 'single';
+    fitMode = 'page';
+    closeModal('modal-projects');
+    applyMobileTab('editor');
+    switchTier('main');
+    syncInputsFromState();
+    renderStyleCards();
+    regenerate();
+    clearTimeout(saveTimer);
+    Storage.saveSession(state);
+    const input = $('inp-text');
+    input?.focus();
+    input?.select();
   }
 
   function renderPrewritingControls() {
@@ -785,7 +813,7 @@
     $('btn-theme')?.addEventListener('click', () => { uiTheme = uiTheme === 'dark' ? 'light' : 'dark'; applyTheme(); });
 
     // Paso 1: accesos rápidos
-    document.querySelectorAll('#quick-access-chips .chip').forEach((b) => b.addEventListener('click', () => applyQuickAccess(b.dataset.quick)));
+    document.querySelectorAll('#quick-access-chips [data-quick]').forEach((b) => b.addEventListener('click', () => applyQuickAccess(b.dataset.quick)));
     // Paso 2: objetivo de práctica visual
     document.querySelectorAll('#goal-grid .goal-card').forEach((b) => b.addEventListener('click', () => applyPracticeGoal(b.dataset.goal)));
     $('goal-grid')?.addEventListener('keydown',e=>{
@@ -888,7 +916,7 @@
         else if (kind === 'json') Exporters.exportProjectJson(state);
       });
     });
-    $('btn-step-pdf')?.addEventListener('click', () => openModal('modal-export'));
+    $('btn-step-pdf')?.addEventListener('click', doPdf);
     $('btn-step-print')?.addEventListener('click', printDocument);
     $('btn-step-more')?.addEventListener('click', () => openModal('modal-export'));
 
@@ -1084,6 +1112,7 @@
     $('btn-practice')?.addEventListener('click', openPractice);
     $('btn-save')?.addEventListener('click', saveCurrentProject);
     $('btn-projects')?.addEventListener('click', () => { renderProjectsModal(); openModal('modal-projects'); });
+    $('btn-new-sheet')?.addEventListener('click', newWorksheet);
 
     document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
     document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); }));
