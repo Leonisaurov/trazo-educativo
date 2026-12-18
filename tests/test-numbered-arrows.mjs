@@ -36,6 +36,17 @@ for(const [ch,stages,expected] of [['R',3,[1,2,3,4]],['M',1,[1,2,3,4]],['A',2,[1
   assert.deepEqual(numbers(rw.glyphs[0].resolved),expected);
   assert.ok(rw.glyphs[0].resolved.annotations.every(a=>a.number===null),'do not duplicate stroke labels');
 }
+for(const [ch,pointOrder] of [['i','2'],['j','3']]){
+  const s={...base,text:ch,showMovementNumbers:true};
+  const d=L.buildDocument(s),cells=d.pages[0].banner.cells;
+  assert.deepEqual(d.guideWarnings,[],ch+' point number geometry');
+  const points=cells.flatMap(c=>c.resolved.annotations.flatMap(a=>a.pointNumbers||[]));
+  assert.equal(points.length,1,ch+' needs one numbered independent point');
+  assert.equal(points[0].label,pointOrder,ch+' point follows the stem movement sequence');
+  const svg=R.renderPageSvg(d.pages[0],s,{}),pdf=Buffer.from(P.generatePdf(d,s));
+  assert.equal((svg.match(/class="arrow-number/g)||[]).length,ch==='i'?2:3,ch+' SVG includes point sequence number');
+  assert.ok(pdf.subarray(0,5).toString()==='%PDF-'&&!pdf.toString().includes('NaN'),ch+' PDF includes point sequence safely');
+}
 for(const text of ['Mamá','Rosa','María','R M A I']){
   const s=M.applyHelpPreset({...base,text,showMovementNumbers:true},'minimal');
   const d=L.buildDocument(s);assert.deepEqual(d.guideWarnings,[],text);

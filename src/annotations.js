@@ -489,9 +489,10 @@
       const poly=polys[si], start=poly[0], end=poly.at(-1), total=polyArcLengths(poly).at(-1)||0;
       const closed=total>3 && dist(...start,...end)<.055;
       const motions=pedagogicalMovements(glyph,st,si);
-      const item={strokeIndex:si,movementCount:motions.length,movements:motions,closed,arrows:[],arrow:null,startDot:null,endDot:null,closedMarker:null,number:null,movementNumbers:[],penLift:null};
+      const item={strokeIndex:si,movementCount:motions.length,movements:motions,closed,arrows:[],arrow:null,startDot:null,endDot:null,closedMarker:null,number:null,movementNumbers:[],pointNumbers:[],penLift:null};
       const dot=total<Math.max(.9,scale*5);
-      if(!dot) for(const m of motions)m.sequenceNumber=++sequence;
+      if(dot)item.pointSequence=++sequence;
+      else for(const m of motions)m.sequenceNumber=++sequence;
       if(closed&&o.showStartDot&&o.showEndDot){
         item.closedMarker={x:start[0],y:start[1],r:startR*1.25,innerR:startR*.47};
         item.startDot={x:start[0],y:start[1],r:startR*.47,combined:true};
@@ -512,7 +513,7 @@
         const spec=findMovementSpec(glyph,d.st.originalIndex??d.si,m.index);
         const isInterior=o.arrowPlacement==='interior';
         const pref=spec?.side??(glyph.ch==='M'?[-1,-1,-1,-1][m.index]:null);
-        const sides=pref?[pref,-pref]:[1,-1];
+        const sides=pref?(spec?.lockSide?[pref]:[pref,-pref]):[1,-1];
         const offsetList=isInterior?[0]:[clear*1.12,clear*1.48,clear*1.95,clear*2.45,clear*3.05,clear*3.8,clear*4.7,clear*5.8];
         const desired=Math.min(m.length*.78,Math.max(3.2,scale*25));
         const half=desired/2;
@@ -583,6 +584,11 @@
       d.item.arrow=d.item.arrows[0]||null;
       d.item.movementNumbers.sort((a,b)=>a.movementIndex-b.movementIndex);
       const t=tangentAt(d.poly,1);
+      if(numbered&&d.dot){
+        const point=placeCircleNear(d.start,movementR,t,null,'pointNumber');
+        if(point)d.item.pointNumbers.push({...point,label:String(d.item.pointSequence)});
+        else unresolved.push({kind:'pointNumber',glyphCh:glyph.ch,strokeIndex:d.si});
+      }
       if(o.showNumbers&&!numbered&&(glyph.strokes.length>1||o.alwaysShowStrokeNumber)){
         const n=placeCircleNear(d.start,numR,t,d.item.arrows[0],'number');
         if(n)d.item.number={...n,label:String((d.st.originalIndex??d.si)+1)};
@@ -678,6 +684,7 @@
         }
         if (it.number) circles.push({ x: it.number.x, y: it.number.y, r: it.number.r, label: `${glyph.ch}:num${it.number.label}` });
         (it.movementNumbers||[]).forEach(n=>circles.push({x:n.x,y:n.y,r:n.r,label:`${glyph.ch}:movNum${n.label}`,isMovementNumber:true,ownArrow:it.arrows.find(a=>a.movementIndex===n.movementIndex)}));
+        (it.pointNumbers||[]).forEach(n=>circles.push({x:n.x,y:n.y,r:n.r,label:`${glyph.ch}:pointNum${n.label}`}));
         if (it.penLift) circles.push({ x: it.penLift.x, y: it.penLift.y, r: it.penLift.r, label: `${glyph.ch}:lift` });
         (it.arrows || []).forEach((a, ai) => {
           arrows.push({ segs: arrowSegments(a), arrow: a, glyph, interior:resolved.interior, label: `${glyph.ch}:arr${ai}` });

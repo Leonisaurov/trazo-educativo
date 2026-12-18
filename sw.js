@@ -1,6 +1,6 @@
 /* Trazo Service Worker — Offline-First with Controlled Updates */
 const CACHE_PREFIX = 'trazo:' + self.registration.scope + ':';
-const CACHE_VERSION = CACHE_PREFIX + '17.2.0';
+const CACHE_VERSION = CACHE_PREFIX + '17.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',

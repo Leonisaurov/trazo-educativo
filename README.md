@@ -1,4 +1,4 @@
-# Trazo v17.2 — Hojas de escritura y preescritura
+# Trazo v17.3 — Hojas de escritura y preescritura
 
 PWA estática, sin compilación ni dependencias en tiempo de ejecución. La edición y los datos se manejan localmente.
 
@@ -12,6 +12,13 @@ python3 -m http.server 8000
 
 Ve a http://localhost:8000. El navegador decide cuándo es posible mostrar la solicitud nativa de instalación. En Safari móvil, usa Compartir → Añadir a pantalla de inicio.
 
+## v17.3 — Flechas claras y puntos numerados
+
+- Las letras a, d, g y q fijan las flechas de subida y bajada fuera del óvalo cuando hay espacio, para que no parezcan líneas nuevas dentro de la letra.
+- b, p, h, n, r y u usan posiciones decididas para distinguir las direcciones opuestas en astas que se repasan. El motor conserva su alternativa automática si una ubicación no cabe sin chocar con el dibujo o los números.
+- Los puntos independientes, como los de i y j, reciben número de secuencia aunque no lleven flecha. La serie sigue con tildes y otros trazos separados.
+- La instrucción aclara que se levanta el lápiz al terminar un trazo, no al cambiar entre flechas de un mismo trazo.
+- Pruebas existentes: 816 combinaciones de glifo/estilo, continuidad, advertencias geométricas, flechas, puntos, exportación SVG/PDF y ZIP. Caché PWA 17.3.0.
 
 ## v17.2 — Contraste, flechas numeradas e ilustraciones
 
@@ -128,3 +135,4 @@ En pantallas de hasta 900 px, editar no genera documentos ni SVG hasta abrir Ver
 - En móvil, la vista previa oculta libera sus recursos; las revisiones antiguas se cancelan.
 - Exportación raster y Word página por página; práctica táctil incremental.
 - Pruebas de igualdad de SVG y PDF entre motores completo y diferido.
+

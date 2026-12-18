@@ -148,7 +148,7 @@
     for(const {glyph,resolved:r} of rw.glyphs){
       for(const s of glyph.strokes)for(const pt of Ann.sampleStrokePts(s.segs,24))include(...pt,(r.strokeWidth||1)/2);
       for(const a of r.annotations){
-        for(const c of [a.closedMarker,a.startDot,a.endDot,a.number,a.penLift,...(a.movementNumbers||[])])if(c)include(c.x,c.y,c.r+.18);
+        for(const c of [a.closedMarker,a.startDot,a.endDot,a.number,a.penLift,...(a.movementNumbers||[]),...(a.pointNumbers||[])])if(c)include(c.x,c.y,c.r+.18);
         for(const x of a.arrows||[])for(const [p,q] of Ann.arrowSegments(x)){include(...p,(x.sw||.35)/2);include(...q,(x.sw||.35)/2);}
       }
     }
@@ -170,7 +170,7 @@
     }
     for(const c of rw.word.connectors||[])stroke(c);
     for(const {resolved:r} of rw.glyphs)for(const a of r.annotations){
-      for(const c of [a.closedMarker,a.startDot,a.endDot,a.number,a.penLift,...(a.movementNumbers||[])])circle(c);
+      for(const c of [a.closedMarker,a.startDot,a.endDot,a.number,a.penLift,...(a.movementNumbers||[]),...(a.pointNumbers||[])])circle(c);
       for(const ar of a.arrows||[]){
         if(seen.has(ar))continue;seen.add(ar);
         ar.x1+=dx;ar.x2+=dx;ar.cx+=dx;ar.y1+=dy;ar.y2+=dy;ar.cy+=dy;

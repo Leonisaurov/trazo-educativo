@@ -260,6 +260,12 @@
               drawText(mn.label, mn.x, mn.y + mn.r * 0.36, mn.r * 1.28, colors.numFg, true, 'center', 1);
             }
           }
+          if (Array.isArray(item.pointNumbers) && item.pointNumbers.length) {
+            for (const pn of item.pointNumbers) {
+              drawCircle(pn.x, pn.y, pn.r, colors.numBg, colors.arrow, 0.24, 1);
+              drawText(pn.label, pn.x, pn.y + pn.r * 0.36, pn.r * 1.28, colors.numFg, true, 'center', 1);
+            }
+          }
           if (item.penLift) {
             const p = item.penLift;
             drawLine(p.x - p.r * 0.8, p.y + p.r * 0.4, p.x, p.y - p.r * 0.6, colors.muted, Math.max(0.2, scale * 1.5), null, 1);
